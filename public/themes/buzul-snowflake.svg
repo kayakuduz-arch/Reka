@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <defs>
+    <radialGradient id="iceGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#cde6fb" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#7ab4e0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="crystalGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#b8def8" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+  <circle cx="22" cy="22" r="19" fill="url(#iceGlow)"/>
+  <g stroke="#eef7ff" stroke-linecap="round" stroke-linejoin="round" filter="url(#crystalGlow)">
+    <!-- 6 primary crystal arms -->
+    <g stroke-width="1.45">
+      <line x1="22" y1="4" x2="22" y2="40"/>
+      <line x1="6.4" y1="13" x2="37.6" y2="31"/>
+      <line x1="37.6" y1="13" x2="6.4" y2="31"/>
+    </g>
+    <!-- Crystalline side barbs on each arm -->
+    <g stroke-width="1.05" stroke="#d9eefd">
+      <!-- Top -->
+      <polyline points="18.2,10.2 22,13.6 25.8,10.2"/>
+      <polyline points="19.4,7.0 22,9.2 24.6,7.0"/>
+      <!-- Bottom -->
+      <polyline points="18.2,33.8 22,30.4 25.8,33.8"/>
+      <polyline points="19.4,37.0 22,34.8 24.6,37.0"/>
+      <!-- Top-Right -->
+      <polyline points="30.2,12.8 29.2,17.8 34.2,19.0"/>
+      <polyline points="33.5,11.6 32.8,15.0 36.2,15.8"/>
+      <!-- Bottom-Left -->
+      <polyline points="13.8,31.2 14.8,26.2 9.8,25.0"/>
+      <polyline points="10.5,32.4 11.2,29.0 7.8,28.2"/>
+      <!-- Top-Left -->
+      <polyline points="13.8,12.8 14.8,17.8 9.8,19.0"/>
+      <polyline points="10.5,11.6 11.2,15.0 7.8,15.8"/>
+      <!-- Bottom-Right -->
+      <polyline points="30.2,31.2 29.2,26.2 34.2,25.0"/>
+      <polyline points="33.5,32.4 32.8,29.0 36.2,28.2"/>
+    </g>
+    <!-- Hexagonal core -->
+    <polygon points="22,17.2 26.2,19.6 26.2,24.4 22,26.8 17.8,24.4 17.8,19.6" fill="#d9eeff" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.1"/>
+    <circle cx="22" cy="22" r="2.0" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

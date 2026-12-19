@@ -1,0 +1,810 @@
+/* ============================================================================
+ * REKA "DOĞRULUK MU CESARET Mİ?" 3D — 16:9 Yatay Modern Parti Salonu UI
+ * Palet: koyu lacivert, mor, siyah, koyu ahşap, sıcak sarı ışıklar
+ * ============================================================================ */
+
+.reka-td-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b0d1e;
+  color: #f8fafc;
+  font-family: inherit;
+  color-scheme: light only;
+  forced-color-adjust: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reka-td-center-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.reka-td-glass-card {
+  max-width: 380px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(16, 17, 38, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.reka-td-scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.reka-td-table3d-host {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── ÜST HUD BAR ── */
+.reka-td-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px max(12px, env(safe-area-inset-right, 12px)) 6px max(12px, env(safe-area-inset-left, 12px));
+  background: linear-gradient(180deg, rgba(9, 10, 24, 0.88) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.reka-td-hud-left,
+.reka-td-hud-center,
+.reka-td-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.reka-td-me-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px 4px 6px;
+  border-radius: 999px;
+  background: rgba(18, 20, 44, 0.84);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  backdrop-filter: blur(10px);
+}
+
+.reka-td-me-pill strong {
+  display: block;
+  font-size: 12px;
+  color: #f8fafc;
+}
+
+.reka-td-me-pill span {
+  display: block;
+  font-size: 10.5px;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.reka-td-turn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(18, 20, 44, 0.88);
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  backdrop-filter: blur(10px);
+  font-size: 12.5px;
+  color: #f8fafc;
+}
+
+.reka-td-timer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(253, 224, 71, 0.16);
+  color: #fde68a;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.reka-td-icon-btn {
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: rgba(18, 20, 44, 0.82);
+  color: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reka-td-icon-btn.is-active {
+  border-color: #fde68a;
+  background: rgba(109, 92, 231, 0.65);
+}
+
+.reka-td-score-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.36);
+  background: rgba(18, 20, 44, 0.84);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reka-td-emote-bar {
+  position: absolute;
+  top: 50px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(16, 18, 40, 0.92);
+  border: 1px solid rgba(253, 230, 138, 0.36);
+  backdrop-filter: blur(10px);
+}
+
+.reka-td-emote-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(49, 46, 129, 0.45);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.reka-td-toast {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* ── ALT ORTA İŞLEM PANELİ ── */
+.reka-td-bottom-panel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 25;
+  width: min(92vw, 620px);
+  padding: 11px 14px;
+  border-radius: 20px;
+  background: rgba(14, 16, 36, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+
+.reka-td-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reka-td-panel-inner.is-centered {
+  align-items: center;
+  text-align: center;
+}
+
+.reka-td-lobby-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reka-td-lobby-head strong {
+  display: block;
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.reka-td-lobby-head span {
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.reka-td-practice-counts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.reka-td-count-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reka-td-count-chip.is-selected {
+  border-color: #fde68a;
+  background: rgba(124, 58, 237, 0.52);
+  color: #ffffff;
+}
+
+.reka-td-big-heading {
+  font-size: 16px;
+  color: #fde68a;
+}
+
+.reka-td-subline {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.reka-td-btn-spin {
+  min-width: 210px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 13px;
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.45);
+}
+
+.reka-td-pair-banner strong {
+  display: block;
+  font-size: 16px;
+  color: #fde68a;
+  letter-spacing: 0.04em;
+}
+
+.reka-td-pair-banner span {
+  font-size: 12.5px;
+  color: #e2e8f0;
+}
+
+.reka-td-mode-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.reka-td-mode-card {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: tdCardPop 0.35s ease;
+}
+
+@keyframes tdCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reka-td-mode-card.is-truth {
+  background: linear-gradient(145deg, #2563eb 0%, #4c1d95 100%);
+  border-color: #93c5fd;
+}
+
+.reka-td-mode-card.is-dare {
+  background: linear-gradient(145deg, #ea580c 0%, #991b1b 100%);
+  border-color: #fdba74;
+}
+
+.reka-td-mode-card strong {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+.reka-td-mode-card span {
+  font-size: 11px;
+  opacity: 0.92;
+}
+
+.reka-td-mode-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.reka-td-mode-tag.is-truth {
+  background: rgba(59, 130, 246, 0.28);
+  color: #bfdbfe;
+  border: 1px solid rgba(147, 197, 253, 0.45);
+}
+
+.reka-td-mode-tag.is-dare {
+  background: rgba(234, 88, 12, 0.28);
+  color: #fed7aa;
+  border: 1px solid rgba(251, 146, 60, 0.48);
+}
+
+.reka-td-write-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 4px;
+}
+
+.reka-td-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.reka-td-input-row input,
+.reka-td-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.reka-td-char-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.reka-td-safety-err {
+  color: #fda4af;
+  font-weight: 700;
+}
+
+.reka-td-prompt-card {
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: rgba(30, 41, 59, 0.62);
+}
+
+.reka-td-prompt-card.is-dare {
+  border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(67, 20, 7, 0.46);
+}
+
+.reka-td-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  margin-bottom: 4px;
+}
+
+.reka-td-prompt-card p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.reka-td-report-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 113, 133, 0.38);
+  background: rgba(136, 19, 55, 0.32);
+  color: #fecdd3;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reka-td-perform-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reka-td-review-box strong {
+  display: block;
+  font-size: 13.5px;
+  color: #fde68a;
+}
+
+.reka-td-answer-quote {
+  margin: 4px 0 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.72);
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.reka-td-wait-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.75);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reka-td-points-earned {
+  font-size: 13px;
+  font-weight: 800;
+  color: #4ade80;
+}
+
+.reka-td-streak-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ea580c 0%, #b91c1c 100%);
+  color: #fff7ed;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* Butonlar */
+.reka-td-cta-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.reka-td-stack-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reka-td-btn-primary,
+.reka-td-btn-yes,
+.reka-td-btn-decline,
+.reka-td-btn-warn,
+.reka-td-btn-ghost {
+  flex: 1;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: none;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.reka-td-btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  color: #ffffff;
+}
+
+.reka-td-btn-yes {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+}
+
+.reka-td-btn-decline {
+  background: rgba(159, 18, 57, 0.75);
+  border: 1px solid rgba(251, 113, 133, 0.42);
+  color: #ffe4e6;
+}
+
+.reka-td-btn-warn {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fffbeb;
+}
+
+.reka-td-btn-ghost {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+
+.reka-td-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.8);
+  color: #f1f5f9;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reka-td-mini-btn.is-accent {
+  border-color: #a78bfa;
+  background: rgba(109, 92, 231, 0.72);
+}
+
+/* ── MODALLAR & MAÇ SONU ── */
+.reka-td-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: rgba(7, 8, 20, 0.76);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.reka-td-modal-backdrop.is-translucent {
+  background: rgba(7, 8, 20, 0.54);
+  backdrop-filter: blur(4px);
+}
+
+.reka-td-modal-card,
+.reka-td-end-card {
+  width: min(94vw, 480px);
+  max-height: 88dvh;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(22, 22, 52, 0.96) 0%, rgba(11, 13, 28, 0.98) 100%);
+  border: 1px solid rgba(253, 230, 138, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.reka-td-end-card {
+  width: min(94vw, 620px);
+}
+
+.reka-td-modal-head,
+.reka-td-end-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reka-td-end-head {
+  justify-content: center;
+}
+
+.reka-td-modal-head h3,
+.reka-td-end-head h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #fde68a;
+}
+
+.reka-td-modal-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.reka-td-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.reka-td-field select,
+.reka-td-field input {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.reka-td-end-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reka-td-rank-list {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.reka-td-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 11px;
+  background: rgba(30, 32, 64, 0.72);
+  font-size: 12.5px;
+}
+
+.reka-td-rank-row.is-first {
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  background: rgba(88, 28, 135, 0.38);
+}
+
+.reka-td-rank-num {
+  width: 20px;
+  font-weight: 900;
+  color: #fde68a;
+}
+
+.reka-td-rank-score {
+  margin-left: auto;
+  font-weight: 800;
+  color: #c4b5fd;
+}
+
+.reka-td-awards-col {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reka-td-award-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(30, 32, 64, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.reka-td-award-box span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.reka-td-award-box strong {
+  font-size: 12.5px;
+  color: #f8fafc;
+}
+
+.reka-td-rules-list,
+.reka-td-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.reka-td-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(30, 32, 64, 0.65);
+}
+
+.reka-td-rule-item strong {
+  display: block;
+  font-size: 12.5px;
+  color: #f8fafc;
+}
+
+.reka-td-rule-item p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.reka-td-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: rgba(30, 32, 64, 0.65);
+  font-size: 12.5px;
+}
+
+.reka-td-setting-row select {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* ── GAMES HUB & DM KART STİLLERİ ── */
+.reka-td-hero-emblem {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #4c1d95 0%, #9a3412 100%);
+  border: 1.5px solid rgba(253, 230, 138, 0.48);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.reka-td-hub-hero {
+  background: radial-gradient(circle at 84% 18%, rgba(251, 146, 60, 0.25) 0%, transparent 50%),
+    linear-gradient(145deg, #1b173a 0%, #2a183f 58%, #2e1918 100%);
+  border: 1px solid rgba(253, 230, 138, 0.3);
+  color: #f8fafc;
+}

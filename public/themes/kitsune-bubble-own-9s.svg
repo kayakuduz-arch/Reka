@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <defs>
+    <linearGradient id="kitsuneWashi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9ECDC" stop-opacity="0.96"/>
+      <stop offset="56%" stop-color="#F1D9BE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E5C39F" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="kitsuneRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE6C4"/>
+      <stop offset="50%" stop-color="#DE9E62"/>
+      <stop offset="100%" stop-color="#F5CA98"/>
+    </linearGradient>
+    <clipPath id="kitsuneClip">
+      <rect x="2.5" y="2.5" width="235" height="95" rx="20" ry="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Warm Washi paper body -->
+  <rect x="2.5" y="2.5" width="235" height="95" rx="20" ry="20" fill="url(#kitsuneWashi)" stroke="url(#kitsuneRim)" stroke-width="1.5"/>
+
+  <!-- Delicate painted autumn blossom branch inside top-right & bottom-left corners -->
+  <g clip-path="url(#kitsuneClip)" opacity="0.72">
+    <!-- Top-right ink twig & glowing amber blossoms -->
+    <path d="M 239 22 C 231 18, 223 13, 212 9 M 226 15 C 222 10, 219 7, 215 4 M 234 19 C 229 22, 225 25, 221 28"
+          fill="none" stroke="#5A331C" stroke-width="1.15" stroke-linecap="round"/>
+    <g fill="#E6792E">
+      <circle cx="215" cy="9.5" r="2.2"/>
+      <circle cx="222" cy="12" r="2.0"/>
+      <circle cx="229" cy="16" r="1.8"/>
+      <circle cx="222" cy="26" r="1.7"/>
+      <circle cx="216" cy="5.5" r="1.5"/>
+    </g>
+    <g fill="#FFD08A">
+      <circle cx="215" cy="9.5" r="0.8"/>
+      <circle cx="222" cy="12" r="0.7"/>
+      <circle cx="229" cy="16" r="0.65"/>
+    </g>
+
+    <!-- Bottom-left subtle ink twig & autumn petals -->
+    <path d="M 2 74 C 10 80, 18 85, 29 90 M 14 83 C 18 88, 21 91, 25 95 M 8 79 C 12 76, 16 74, 20 72"
+          fill="none" stroke="#5A331C" stroke-width="1.15" stroke-linecap="round"/>
+    <g fill="#E6792E">
+      <circle cx="14" cy="83" r="2.1"/>
+      <circle cx="22" cy="87" r="1.9"/>
+      <circle cx="8.5" cy="79" r="1.8"/>
+      <circle cx="19" cy="73" r="1.5"/>
+    </g>
+    <g fill="#FFD08A">
+      <circle cx="14" cy="83" r="0.75"/>
+      <circle cx="22" cy="87" r="0.7"/>
+    </g>
+  </g>
+</svg>

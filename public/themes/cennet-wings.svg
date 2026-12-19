@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 42" width="180" height="42">
+  <defs>
+    <linearGradient id="angelWingL" x1="100%" y1="50%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#F6E2B8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DFB974" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="angelWingR" x1="0%" y1="50%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#F6E2B8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DFB974" stop-opacity="0.65"/>
+    </linearGradient>
+    <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#F2C86E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F2C86E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heavenStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8DC"/>
+      <stop offset="50%" stop-color="#E8B956"/>
+      <stop offset="100%" stop-color="#B9852E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft golden celestial halo behind center star -->
+  <circle cx="90" cy="22" r="18" fill="url(#starAura)"/>
+
+  <!-- Left graceful feathered angel wing -->
+  <g fill="url(#angelWingL)" stroke="#D9B46B" stroke-width="0.45" stroke-opacity="0.6">
+    <path d="M 80 22 C 62 19, 44 12, 22 4 C 34 15, 50 22, 74 25 Z"/>
+    <path d="M 78 24 C 60 23, 44 19, 28 13 C 38 22, 54 27, 74 28 Z" fill-opacity="0.9"/>
+    <path d="M 77 27 C 61 28, 48 26, 36 22 C 45 29, 58 32, 75 31 Z" fill-opacity="0.82"/>
+    <path d="M 76 30 C 64 32, 54 32, 46 30 C 54 35, 64 36, 76 33 Z" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Right graceful feathered angel wing -->
+  <g fill="url(#angelWingR)" stroke="#D9B46B" stroke-width="0.45" stroke-opacity="0.6">
+    <path d="M 100 22 C 118 19, 136 12, 158 4 C 146 15, 130 22, 106 25 Z"/>
+    <path d="M 102 24 C 120 23, 136 19, 152 13 C 142 22, 126 27, 106 28 Z" fill-opacity="0.9"/>
+    <path d="M 103 27 C 119 28, 132 26, 144 22 C 135 29, 122 32, 105 31 Z" fill-opacity="0.82"/>
+    <path d="M 104 30 C 116 32, 126 32, 134 30 C 126 35, 116 36, 104 33 Z" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Radiant 4-pointed golden heavenly star -->
+  <path d="M 90 9 C 91 17.5, 94.5 21, 103 22 C 94.5 23, 91 26.5, 90 35 C 89 26.5, 85.5 23, 77 22 C 85.5 21, 89 17.5, 90 9 Z"
+        fill="url(#heavenStar)"/>
+  <circle cx="90" cy="22" r="2.1" fill="#FFFFFF"/>
+</svg>

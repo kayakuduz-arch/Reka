@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+  <defs>
+    <linearGradient id="barSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C6D6D0"/>
+      <stop offset="50%" stop-color="#768982"/>
+      <stop offset="100%" stop-color="#AABCB5"/>
+    </linearGradient>
+    <g id="yilanCorner">
+      <path d="M 3 23 L 3 13 Q 3 3 13 3 L 24 3" fill="none" stroke="url(#barSilver)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M 6.5 23 L 6.5 14 Q 6.5 6.5 14 6.5 L 24 6.5" fill="none" stroke="#9DB2AA" stroke-opacity="0.48" stroke-width="0.85" stroke-linecap="round"/>
+      <!-- Gothic silver scroll curl -->
+      <path d="M 4.5 16 C 4.5 9.5 9.5 4.5 16 4.5 C 13.4 7.2 11 9.5 9.8 11.4 C 12.2 10.4 15 9.2 18.2 8.8 C 15.6 10.8 13.5 12 12 12.5 C 10.5 13 9.2 15 8.8 18.2 C 7.5 15.6 6.4 14.2 4.5 16 Z"
+            fill="#A6B9B2" fill-opacity="0.85"/>
+      <circle cx="9.2" cy="9.2" r="1.35" fill="#2AE29D" stroke="#D5E4DE" stroke-width="0.5"/>
+    </g>
+  </defs>
+
+  <!-- Double silver rails -->
+  <line x1="24" y1="3" x2="216" y2="3" stroke="url(#barSilver)" stroke-width="1.4"/>
+  <line x1="24" y1="6.5" x2="216" y2="6.5" stroke="#93A8A0" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <line x1="24" y1="77" x2="216" y2="77" stroke="url(#barSilver)" stroke-width="1.4"/>
+  <line x1="24" y1="73.5" x2="216" y2="73.5" stroke="#93A8A0" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <line x1="3" y1="23" x2="3" y2="57" stroke="url(#barSilver)" stroke-width="1.4"/>
+  <line x1="6.5" y1="23" x2="6.5" y2="57" stroke="#93A8A0" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <line x1="237" y1="23" x2="237" y2="57" stroke="url(#barSilver)" stroke-width="1.4"/>
+  <line x1="233.5" y1="23" x2="233.5" y2="57" stroke="#93A8A0" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <use href="#yilanCorner"/>
+  <use href="#yilanCorner" transform="translate(240 0) scale(-1 1)"/>
+  <use href="#yilanCorner" transform="translate(0 80) scale(1 -1)"/>
+  <use href="#yilanCorner" transform="translate(240 80) scale(-1 -1)"/>
+</svg>

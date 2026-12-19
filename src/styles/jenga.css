@@ -1,0 +1,344 @@
+/* ============================================================================
+ * REKA 3D JENGA — Reka Light/Vivid Blue/Yellow/Navy Design Language
+ * ============================================================================ */
+
+.reka-jenga-page {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #f4f8ff 0%, #e8f1ff 100%);
+  color: #0d224a;
+  padding: 12px 14px 36px;
+  box-sizing: border-box;
+}
+
+.reka-jenga-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reka-jenga-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid #cbdcf3;
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 20px rgba(13, 34, 74, 0.08);
+}
+
+.reka-jenga-card {
+  background: #ffffff;
+  border: 2px solid #cbdcf3;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(13, 34, 74, 0.07);
+}
+
+.reka-jenga-hero {
+  background: linear-gradient(135deg, #0d224a 0%, #1453c6 62%, #2563eb 100%);
+  color: #f8fbff;
+  border: 2px solid #93c5fd;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(20, 83, 198, 0.24);
+}
+
+.reka-jenga-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reka-jenga-mode-btn {
+  text-align: left;
+  padding: 12px;
+  border-radius: 15px;
+  border: 2px solid #cbdcf3;
+  background: #f8fbff;
+  color: #0d224a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.reka-jenga-mode-btn:hover {
+  transform: translateY(-1px);
+  border-color: #2563eb;
+}
+
+.reka-jenga-mode-btn.is-active {
+  background: #eff6ff;
+  border-color: #1453c6;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.reka-jenga-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.reka-jenga-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 2px solid #cbdcf3;
+  background: #f8fbff;
+  color: #0d224a;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.reka-jenga-chip.is-active {
+  background: #1453c6;
+  border-color: #0d224a;
+  color: #ffffff;
+}
+
+.reka-jenga-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 13px;
+  border: 2px solid #cbdcf3;
+  background: #f8fbff;
+  color: #0d224a;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.reka-jenga-btn:active {
+  transform: scale(0.98);
+}
+
+.reka-jenga-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reka-jenga-btn--blue {
+  background: linear-gradient(135deg, #1453c6, #2563eb);
+  border-color: #0d224a;
+  color: #ffffff;
+}
+
+.reka-jenga-btn--yellow {
+  background: linear-gradient(135deg, #ffe14d, #facc15);
+  border-color: #0d224a;
+  color: #0d224a;
+}
+
+/* ============================================================================
+ * FULLSCREEN 3D MATCH HUD (Non-intrusive, keeps tower 100% clear)
+ * ============================================================================ */
+
+.reka-jenga-match-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #191f2d;
+  color: #f8fbff;
+  user-select: none;
+}
+
+.reka-jenga-hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  pointer-events: none;
+  padding: max(10px, env(safe-area-inset-top)) 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reka-jenga-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.reka-jenga-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(13, 34, 74, 0.84);
+  border: 1.5px solid rgba(147, 197, 253, 0.45);
+  color: #f8fbff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.reka-jenga-pill--yellow {
+  background: rgba(255, 225, 77, 0.96);
+  border-color: #0d224a;
+  color: #0d224a;
+}
+
+.reka-jenga-players-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  pointer-events: auto;
+}
+
+.reka-jenga-player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: rgba(13, 34, 74, 0.78);
+  border: 1.5px solid rgba(147, 197, 253, 0.35);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.reka-jenga-player-chip.is-turn {
+  background: linear-gradient(135deg, #1453c6, #2563eb);
+  border-color: #ffe14d;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 225, 77, 0.35);
+}
+
+.reka-jenga-camera-strip {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reka-jenga-cam-btn {
+  padding: 7px 9px;
+  border-radius: 12px;
+  background: rgba(13, 34, 74, 0.8);
+  border: 1.5px solid rgba(147, 197, 253, 0.4);
+  color: #e2e8f0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.reka-jenga-cam-btn.is-active {
+  background: #ffe14d;
+  border-color: #0d224a;
+  color: #0d224a;
+}
+
+.reka-jenga-hud-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none;
+  padding: 0 10px max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.reka-jenga-dock {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0d224a;
+  border: 2px solid #0d224a;
+  border-radius: 18px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reka-jenga-meter-bar {
+  height: 7px;
+  width: 100%;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.reka-jenga-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.1s linear, background 0.15s ease;
+}
+
+.reka-jenga-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(13, 34, 74, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.reka-jenga-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #0d224a;
+  border: 2.5px solid #0d224a;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@keyframes rekaJengaWobble {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-9deg); }
+  45% { transform: rotate(8deg); }
+  70% { transform: rotate(-5deg); }
+  85% { transform: rotate(4deg); }
+}
+
+.reka-jenga-loser-anim {
+  display: inline-block;
+  animation: rekaJengaWobble 0.9s ease-in-out 2;
+}

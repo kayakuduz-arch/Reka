@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 16" width="36" height="16">
+  <defs>
+    <linearGradient id="crestMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7E5E0"/>
+      <stop offset="50%" stop-color="#7B8E87"/>
+      <stop offset="100%" stop-color="#485752"/>
+    </linearGradient>
+    <radialGradient id="emeraldGem" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#8CFFD4"/>
+      <stop offset="48%" stop-color="#22D993"/>
+      <stop offset="100%" stop-color="#0A6642"/>
+    </radialGradient>
+  </defs>
+  <!-- Flanking curved silver filigree tendrils -->
+  <path d="M 2 9.5 Q 8 6.5 13 8.5 M 34 9.5 Q 28 6.5 23 8.5" fill="none" stroke="url(#crestMetal)" stroke-width="1.25" stroke-linecap="round"/>
+  <!-- Pointed gothic silver diamond setting -->
+  <path d="M 18 1.5 L 24 8 L 18 14.5 L 12 8 Z" fill="url(#crestMetal)" stroke="#101B16" stroke-width="0.9"/>
+  <!-- Glowing faceted emerald gem -->
+  <path d="M 18 4.2 L 21.4 8 L 18 11.8 L 14.6 8 Z" fill="url(#emeraldGem)"/>
+</svg>

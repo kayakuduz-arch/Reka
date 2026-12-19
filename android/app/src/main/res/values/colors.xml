@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#5F6D78</color>
+    <color name="colorPrimaryDark">#F4F8FA</color>
+    <color name="colorAccent">#B8D6E0</color>
+    <color name="mecnunIceWhite">#F4F8FA</color>
+    <color name="mecnunSteelBlueGray">#5F6D78</color>
+</resources>

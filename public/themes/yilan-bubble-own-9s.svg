@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <defs>
+    <linearGradient id="emeraldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#092E1F" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#062116" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#04160E" stop-opacity="0.97"/>
+    </linearGradient>
+    <linearGradient id="silverRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C0D1CA"/>
+      <stop offset="50%" stop-color="#748881"/>
+      <stop offset="100%" stop-color="#A8BBB4"/>
+    </linearGradient>
+    <g id="silverCornerCurl">
+      <!-- Tiny curved gothic silver leaf & scroll inside corner -->
+      <path d="M 5 18 C 5 10, 10 5, 18 5 C 14.5 7.5, 12 9.5, 10.6 11.4 C 13 10.5, 15.8 9.6, 18.8 9.4 C 16 11.2, 13.8 12.2, 12.2 12.6 C 10.6 13.2, 9.4 15.2, 9.2 18.5 C 7.8 15.8, 6.6 14.5, 5 18 Z"
+            fill="#9FB3AC" fill-opacity="0.82"/>
+      <circle cx="9.6" cy="9.6" r="1.15" fill="#D8E8E2"/>
+    </g>
+  </defs>
+
+  <!-- Deep Slytherin emerald velvet card body -->
+  <rect x="2.5" y="2.5" width="235" height="95" rx="18" ry="18" fill="url(#emeraldFill)" stroke="url(#silverRim)" stroke-width="1.6"/>
+  <!-- Inner fine brushed silver hairline -->
+  <rect x="5.5" y="5.5" width="229" height="89" rx="15" ry="15" fill="none" stroke="#9BB0A8" stroke-opacity="0.42" stroke-width="0.85"/>
+
+  <!-- 4 symmetric delicate silver corner scrolls -->
+  <use href="#silverCornerCurl"/>
+  <use href="#silverCornerCurl" transform="translate(240 0) scale(-1 1)"/>
+  <use href="#silverCornerCurl" transform="translate(0 100) scale(1 -1)"/>
+  <use href="#silverCornerCurl" transform="translate(240 100) scale(-1 -1)"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <defs>
+    <linearGradient id="parcaVoid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D0D10" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#09090C" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#060608" stop-opacity="0.98"/>
+    </linearGradient>
+    <path id="parcaInShape" d="M 22 6.0 C 40 4.8, 72 6.2, 108 5.2 C 144 4.4, 182 6.0, 216 5.6 C 226.5 6.4, 233.6 13.8, 234.6 24.5 C 235.4 39, 234.0 58, 234.8 73.5 C 234.4 84.8, 227.6 92.0, 216.5 93.8 C 194 95.4, 152 93.8, 110 94.8 C 70 95.6, 36 94.0, 18 93.6 C 10.5 92.4, 5.4 85.2, 5.2 74.5 C 4.8 58, 6.0 38, 5.2 24 C 5.6 13.4, 12.2 6.8, 22 6.0 Z"/>
+  </defs>
+
+  <!-- Subtle dark ink shadow behind ragged white line -->
+  <use href="#parcaInShape" fill="#040406" stroke="#000000" stroke-width="5.2" stroke-linejoin="round"/>
+  <!-- Faint comic glitch micro-accent -->
+  <use href="#parcaInShape" transform="translate(-0.9 0.7)" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-opacity="0.34"/>
+  <use href="#parcaInShape" transform="translate(0.9 -0.7)" fill="none" stroke="#FF1F9D" stroke-width="1.2" stroke-opacity="0.34"/>
+
+  <!-- Void black body + crisp hand-drawn ragged white comic outline -->
+  <use href="#parcaInShape" fill="url(#parcaVoid)" stroke="#FFFFFF" stroke-width="2.15" stroke-linejoin="round"/>
+
+  <!-- Signature comic ink flicks on corners (especially bottom-left brush tail) -->
+  <g fill="#FFFFFF">
+    <path d="M 10.5 91.5 C 7.2 94.0, 4.6 96.4, 2.2 98.4 C 5.8 97.0, 9.6 95.4, 14.2 94.0 Z"/>
+    <path d="M 14.5 7.2 C 11.4 5.2, 8.6 4.0, 6.2 3.2 C 9.4 3.4, 12.6 4.4, 16.4 6.0 Z"/>
+    <path d="M 224.5 93.2 C 228.5 94.8, 231.5 96.0, 234.4 97.4 C 231.2 94.8, 228.4 92.6, 226.2 91.2 Z"/>
+    <circle cx="9.2" cy="95.4" r="1.0"/>
+    <circle cx="229.6" cy="11.2" r="0.9"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "name": "reka-auth",
+  "private": true,
+  "version": "0.1.5-lite",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "supabase:configure": "node scripts/configure-supabase.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/camera": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@supabase/supabase-js": "^2.49.4",
+    "@types/three": "^0.187.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1"
+  }
+}

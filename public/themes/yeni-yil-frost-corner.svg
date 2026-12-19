@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <g stroke="#fff8f0" stroke-linecap="round" opacity="0.78">
+    <!-- Delicate corner frost crystal branches -->
+    <path d="M32 32 L18 18" stroke-width="1.2"/>
+    <path d="M32 32 L14 30" stroke-width="1.1"/>
+    <path d="M32 32 L30 14" stroke-width="1.1"/>
+    <path d="M24 24 L20 26 M24 24 L26 20" stroke-width="0.9"/>
+    <path d="M20 20 L16 21 M20 20 L21 16" stroke-width="0.85"/>
+    <path d="M23 31 L20 28 M29 23 L26 20" stroke-width="0.85"/>
+    <circle cx="15" cy="24" r="0.9" fill="#fff8f0" stroke="none"/>
+    <circle cx="25" cy="14" r="0.9" fill="#fff8f0" stroke="none"/>
+    <circle cx="11" cy="31" r="0.8" fill="#fff8f0" stroke="none"/>
+  </g>
+</svg>

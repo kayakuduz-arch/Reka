@@ -1,0 +1,519 @@
+/* ============================================================================
+ * REKA 3D MULTIPLAYER BOWLING — Beyaz, Açık Mavi, Canlı Mavi, Sarı & Lacivert
+ * ============================================================================ */
+
+.reka-bowl-page {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #e7f4ff 0%, #d4ebff 48%, #f8fbff 100%);
+  color: #0d224a;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(34px, env(safe-area-inset-bottom, 24px));
+}
+
+.reka-bowl-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reka-bowl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reka-bowl-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 22px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #2b85ff 0%, #1055d4 100%);
+  border: 3px solid #0d224a;
+  box-shadow: 0 4px 0 #0d224a;
+  color: #ffe14d;
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.reka-bowl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 14px;
+  border: 2.5px solid #0d224a;
+  box-shadow: 0 3px 0 #0d224a;
+  background: #ffffff;
+  color: #0d224a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.reka-bowl-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0d224a;
+}
+
+.reka-bowl-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reka-bowl-btn--yellow {
+  background: linear-gradient(180deg, #ffe666 0%, #ffc300 100%);
+  color: #0d224a;
+}
+
+.reka-bowl-btn--blue {
+  background: linear-gradient(180deg, #2b85ff 0%, #145ce0 100%);
+  color: #ffffff;
+}
+
+.reka-bowl-btn--soft {
+  background: #eaf4ff;
+  border-color: #93c5fd;
+  box-shadow: 0 2px 0 #93c5fd;
+}
+
+.reka-bowl-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reka-bowl-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .reka-bowl-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reka-bowl-card {
+  background: #ffffff;
+  border: 3px solid #0d224a;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(13, 34, 74, 0.15);
+  overflow: hidden;
+}
+
+.reka-bowl-card-head {
+  padding: 11px 16px;
+  background: linear-gradient(90deg, #1b6ef3 0%, #3b8eff 100%);
+  border-bottom: 3px solid #0d224a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.reka-bowl-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reka-bowl-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reka-bowl-chip {
+  padding: 7px 11px;
+  border-radius: 11px;
+  border: 2px solid #93c5fd;
+  background: #f2f8ff;
+  color: #0d224a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reka-bowl-chip.is-active {
+  background: #1b6ef3;
+  color: #ffffff;
+  border-color: #0d224a;
+  box-shadow: 0 2px 0 #0d224a;
+}
+
+.reka-bowl-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 9px;
+  max-height: 460px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 2px 4px 6px 2px;
+}
+
+.reka-bowl-theme-card {
+  position: relative;
+  text-align: left;
+  padding: 10px;
+  border-radius: 15px;
+  border: 2.5px solid #cbdcf3;
+  background: #f8fbff;
+  color: #0d224a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reka-bowl-theme-card.is-selected {
+  border-color: #1b6ef3;
+  background: #eaf4ff;
+  box-shadow: 0 3px 0 #1b6ef3;
+}
+
+.reka-bowl-swatch-bar {
+  height: 28px;
+  border-radius: 9px;
+  border: 2px solid #0d224a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 0.9rem;
+}
+
+/* ================= 3D MAÇ EKRANI ================= */
+.reka-bowl-match-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #070b14;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.reka-bowl-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.reka-bowl-hud-top {
+  position: relative;
+  z-index: 10;
+  padding: max(8px, env(safe-area-inset-top, 8px)) 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.reka-bowl-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.reka-bowl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(13, 34, 74, 0.84);
+  border: 1.8px solid rgba(147, 197, 253, 0.5);
+  color: #f8fbff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.reka-bowl-pill--yellow {
+  background: linear-gradient(180deg, #ffe14d 0%, #ffb703 100%);
+  color: #0d224a;
+  border-color: #0d224a;
+}
+
+/* Profesyonel Bowling Skor Tablosu */
+.reka-bowl-scoreboard {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2.5px solid #0d224a;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.reka-bowl-players-strip {
+  display: flex;
+  gap: 5px;
+  padding: 5px 7px;
+  background: #0d224a;
+  overflow-x: auto;
+}
+
+.reka-bowl-player-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid transparent;
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.reka-bowl-player-pill.is-turn {
+  background: #1b6ef3;
+  border-color: #ffe14d;
+  color: #ffffff;
+}
+
+.reka-bowl-frames-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(34px, 1fr);
+  overflow-x: auto;
+}
+
+.reka-bowl-frame-cell {
+  border-right: 1.5px solid #cbdcf3;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: #ffffff;
+  color: #0d224a;
+}
+
+.reka-bowl-frame-cell:last-child {
+  border-right: none;
+}
+
+.reka-bowl-frame-cell.is-active {
+  background: #eef6ff;
+  box-shadow: inset 0 0 0 2px #1b6ef3;
+}
+
+.reka-bowl-frame-num {
+  font-size: 0.6rem;
+  font-weight: 900;
+  background: #e7f4ff;
+  color: #1453c6;
+  padding: 1px 0;
+  border-bottom: 1px solid #cbdcf3;
+}
+
+.reka-bowl-frame-rolls {
+  display: flex;
+  justify-content: space-evenly;
+  font-size: 0.7rem;
+  font-weight: 900;
+  min-height: 18px;
+  align-items: center;
+}
+
+.reka-bowl-frame-rolls span.is-strike {
+  color: #ca8a04;
+}
+
+.reka-bowl-frame-rolls span.is-spare {
+  color: #1b6ef3;
+}
+
+.reka-bowl-frame-cum {
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 2px 0 3px;
+  color: #0d224a;
+  min-height: 19px;
+}
+
+/* Kamera & Grafik Barı */
+.reka-bowl-cam-strip {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 5px;
+  padding: 0 10px;
+  overflow-x: auto;
+  pointer-events: auto;
+}
+
+.reka-bowl-cam-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(13, 34, 74, 0.72);
+  color: #e2e8f0;
+  font-size: 0.69rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.reka-bowl-cam-btn.is-active {
+  background: #ffe14d;
+  color: #0d224a;
+  border-color: #0d224a;
+}
+
+/* Strike / Spare / Gutter Büyük Kutlama Bandı */
+.reka-bowl-callout {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  pointer-events: none;
+  padding: 12px 30px;
+  border-radius: 22px;
+  border: 3.5px solid #0d224a;
+  background: linear-gradient(180deg, #ffe666 0%, #ffb703 100%);
+  color: #0d224a;
+  font-size: clamp(1.35rem, 5vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 0 #0d224a, 0 18px 42px rgba(0, 0, 0, 0.55);
+  animation: rekaBowlPop 0.38s cubic-bezier(0.2, 1.35, 0.4, 1);
+  text-align: center;
+}
+
+.reka-bowl-callout.is-spare {
+  background: linear-gradient(180deg, #38bdf8 0%, #1d6df2 100%);
+  color: #ffffff;
+}
+
+.reka-bowl-callout.is-gutter {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  color: #ffffff;
+}
+
+@keyframes rekaBowlPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Alt Atış Kontrol Paneli (Pist görünümünü kapatmayan kompakt tasarım) */
+.reka-bowl-controls-dock {
+  margin-top: auto;
+  position: relative;
+  z-index: 12;
+  padding: 8px 10px max(12px, env(safe-area-inset-bottom, 12px));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.reka-bowl-controls-box {
+  pointer-events: auto;
+  width: min(560px, 96vw);
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid #0d224a;
+  border-radius: 18px;
+  padding: 9px 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reka-bowl-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .reka-bowl-sliders {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reka-bowl-slider-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #0d224a;
+}
+
+.reka-bowl-slider-col input[type='range'] {
+  width: 100%;
+  accent-color: #1b6ef3;
+}
+
+.reka-bowl-throw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reka-bowl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(13, 34, 74, 0.62);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.reka-bowl-modal {
+  width: min(520px, 95vw);
+  max-height: 88dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 3px solid #0d224a;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 10px 0 rgba(13, 34, 74, 0.25);
+  color: #0d224a;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

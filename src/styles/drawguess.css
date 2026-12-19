@@ -1,0 +1,970 @@
+/* ============================================================================
+ * REKA "ÇİZ VE TAHMİN" — Gartic.io Tarzı Parlak Mavi-Sarı-Lacivert Tasarım Dili
+ * Palet: Beyaz, Açık Mavi, Canlı Mavi, Sarı, Lacivert, Açık Gri
+ * ============================================================================ */
+
+.reka-dg-page {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #e7f4ff 0%, #cce5ff 100%);
+  color: #0d224a;
+  font-family: inherit;
+  color-scheme: light only;
+}
+
+.reka-dg-scroll-page {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+.reka-dg-hero-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffe047 0%, #ffb703 100%);
+  border: 2.5px solid #0d224a;
+  box-shadow: 0 3px 0 #0d224a;
+  flex-shrink: 0;
+}
+
+/* ── YENİ ODA ÜST KURDELE BAŞLIĞI (Referans görsel 1 & 4) ── */
+.reka-dg-create-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: max(12px, env(safe-area-inset-top, 12px)) 16px 8px;
+}
+
+.reka-dg-back-yellow {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left, 14px));
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffe14d 0%, #ffbe0b 100%);
+  border: 2.5px solid #0d224a;
+  box-shadow: 0 3px 0 #0d224a;
+  color: #0d224a;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.reka-dg-back-yellow:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0d224a;
+}
+
+.reka-dg-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 32px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #2b85ff 0%, #1055d4 100%);
+  border: 3px solid #0d224a;
+  box-shadow: 0 4px 0 #0d224a, 0 8px 18px rgba(16, 85, 212, 0.25);
+  color: #ffe047;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 #0d224a;
+}
+
+/* ── İKİ SÜTUNLU ODA OLUŞTURMA PANELİ ── */
+.reka-dg-create-shell {
+  flex: 1;
+  width: min(1140px, 96vw);
+  margin: 6px auto 12px;
+  padding: 12px;
+  border-radius: 26px;
+  background: rgba(186, 222, 255, 0.85);
+  border: 3px solid #0d224a;
+  box-shadow: 0 8px 26px rgba(13, 34, 74, 0.14);
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.reka-dg-card {
+  background: #ffffff;
+  border: 2.5px solid #93c5fd;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 0;
+}
+
+.reka-dg-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2eefc;
+}
+
+.reka-dg-section-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: #1453c6;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.reka-dg-yellow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe14d 0%, #ffbe0b 100%);
+  border: 2px solid #0d224a;
+  color: #0d224a;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.reka-dg-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reka-dg-field-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0d224a;
+}
+
+.reka-dg-select {
+  min-width: 118px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 2px solid #0d224a;
+  background: #f8fbff;
+  color: #0d224a;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reka-dg-toggle-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #edf4fc;
+  border: 2px solid #bfd9fa;
+}
+
+.reka-dg-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.reka-dg-toggle-btn.is-active {
+  background: linear-gradient(180deg, #2b85ff 0%, #145ce0 100%);
+  border-color: #0d224a;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #0d224a;
+}
+
+.reka-dg-code-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: #edf5ff;
+  border: 2px dashed #60a5fa;
+}
+
+.reka-dg-code-box strong {
+  flex: 1;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: #0d224a;
+  text-align: center;
+}
+
+/* ── KATEGORİ SEÇİM IZGARASI (60 Konu — Mavi Tikli Yuvarlak İkon Kartları!) ── */
+.reka-dg-cat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.reka-dg-search-input {
+  flex: 1;
+  min-width: 140px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  border: 2px solid #93c5fd;
+  background: #f8fbff;
+  color: #0d224a;
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+}
+
+.reka-dg-search-input:focus {
+  border-color: #1d6ef3;
+}
+
+.reka-dg-mini-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid #0d224a;
+  background: #eef5ff;
+  color: #0d224a;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.reka-dg-mini-btn:active {
+  transform: scale(0.95);
+}
+
+.reka-dg-mini-btn.is-active {
+  background: #1b6ef3;
+  color: #ffffff;
+}
+
+.reka-dg-cat-grid {
+  flex: 1;
+  min-height: 240px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  align-content: start;
+  gap: 9px;
+  padding: 4px 4px 10px 2px;
+}
+
+.reka-dg-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 7px 9px;
+  border-radius: 16px;
+  border: 2px solid #cbdcf3;
+  background: #ffffff;
+  color: #0d224a;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.reka-dg-cat-card:hover {
+  transform: translateY(-2px);
+  border-color: #3b82f6;
+}
+
+.reka-dg-cat-card.is-selected {
+  border-color: #1b6ef3;
+  background: #f0f7ff;
+  box-shadow: 0 3px 10px rgba(27, 110, 243, 0.16);
+}
+
+.reka-dg-cat-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2.5px solid #0d224a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14);
+}
+
+.reka-dg-cat-name {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0d224a;
+}
+
+.reka-dg-cat-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.reka-dg-cat-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+}
+
+.reka-dg-cat-card.is-selected .reka-dg-cat-check {
+  background: #1b6ef3;
+  border-color: #0d224a;
+  color: #ffffff;
+}
+
+/* ── ALT DEV SARI ODA OLUŞTUR BUTONU ── */
+.reka-dg-create-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 16px max(14px, env(safe-area-inset-bottom, 14px));
+  flex-wrap: wrap;
+}
+
+.reka-dg-cta-yellow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 34px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe14d 0%, #ffb703 100%);
+  border: 3px solid #0d224a;
+  box-shadow: 0 5px 0 #0d224a, 0 10px 20px rgba(255, 183, 3, 0.3);
+  color: #0d224a;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.reka-dg-cta-yellow:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0d224a;
+}
+
+.reka-dg-cta-yellow:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reka-dg-cta-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2b85ff 0%, #145ce0 100%);
+  border: 2.5px solid #0d224a;
+  box-shadow: 0 4px 0 #0d224a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.reka-dg-cta-blue:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0d224a;
+}
+
+/* ============================================================================
+ * OYUN EKRANI (Üst şerit, Sol oyuncular, Orta çizim + araçlar, Sağ sohbet)
+ * ============================================================================ */
+.reka-dg-game-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top, 8px)) 12px 8px;
+  background: linear-gradient(180deg, #1b6ef3 0%, #1354cc 100%);
+  border-bottom: 3px solid #0d224a;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.reka-dg-top-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reka-dg-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(13, 34, 74, 0.34);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.reka-dg-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #ffe14d;
+  border: 2.5px solid #0d224a;
+  color: #0d224a;
+  font-size: 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.reka-dg-timer-pill.is-urgent {
+  background: #ef4444;
+  color: #ffffff;
+  animation: rekaDgBlink 0.7s infinite;
+}
+
+.reka-dg-word-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2.5px solid #0d224a;
+  color: #0d224a;
+  box-shadow: 0 3px 0 #0d224a;
+}
+
+.reka-dg-word-secret {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #1453c6;
+}
+
+.reka-dg-word-mask {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #0d224a;
+}
+
+.reka-dg-game-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr) 268px;
+  gap: 10px;
+  padding: 10px;
+}
+
+.reka-dg-panel {
+  background: #ffffff;
+  border: 2.5px solid #0d224a;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgba(13, 34, 74, 0.16);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reka-dg-panel-head {
+  padding: 8px 12px;
+  background: #e8f3ff;
+  border-bottom: 2px solid #bfd9fa;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #1453c6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Sol Oyuncular Listesi */
+.reka-dg-players-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reka-dg-player-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  border: 2px solid #e2eefc;
+  background: #f8fbff;
+}
+
+.reka-dg-player-row.is-drawer {
+  border-color: #2563eb;
+  background: #e8f2ff;
+}
+
+.reka-dg-player-row.is-guessed {
+  border-color: #22c55e;
+  background: #ecfdf5;
+}
+
+.reka-dg-player-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.reka-dg-player-meta strong {
+  display: block;
+  font-size: 12.5px;
+  color: #0d224a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reka-dg-player-meta span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1d6ef3;
+}
+
+/* Orta Beyaz Çizim Alanı & Araçlar */
+.reka-dg-center-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+}
+
+.reka-dg-canvas-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reka-dg-canvas-frame {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  background: #ffffff;
+  border: 3px solid #0d224a;
+  border-radius: 20px;
+  box-shadow: 0 5px 0 rgba(13, 34, 74, 0.16);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reka-dg-canvas-el,
+.reka-dg-canvas-overlay {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.reka-dg-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.reka-dg-canvas-overlay.is-drawable {
+  cursor: crosshair;
+}
+
+.reka-dg-toolbar {
+  background: #ffffff;
+  border: 2.5px solid #0d224a;
+  border-radius: 18px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 4px 0 rgba(13, 34, 74, 0.14);
+}
+
+.reka-dg-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reka-dg-tool-group,
+.reka-dg-size-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.reka-dg-tool-btn,
+.reka-dg-size-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid #cbdcf3;
+  background: #f8fbff;
+  color: #0d224a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.reka-dg-tool-btn:active:not(:disabled),
+.reka-dg-size-btn:active {
+  transform: scale(0.92);
+}
+
+.reka-dg-tool-btn.is-active,
+.reka-dg-size-btn.is-active {
+  background: #ffe14d;
+  border-color: #0d224a;
+  box-shadow: 0 2px 0 #0d224a;
+}
+
+.reka-dg-tool-btn--danger {
+  color: #dc2626;
+}
+
+.reka-dg-tool-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.reka-dg-size-btn span {
+  border-radius: 50%;
+  display: block;
+}
+
+.reka-dg-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.reka-dg-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #0d224a;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.reka-dg-swatch.is-active {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #1b6ef3;
+}
+
+/* Sağ Sohbet & Tahmin Alanı */
+.reka-dg-chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.reka-dg-msg {
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #f1f6fd;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.reka-dg-msg strong {
+  color: #1453c6;
+  margin-right: 4px;
+}
+
+.reka-dg-msg.is-correct {
+  background: #dcfce7;
+  border: 1.5px solid #22c55e;
+  color: #166534;
+  font-weight: 800;
+}
+
+.reka-dg-msg.is-system {
+  background: #fef9c3;
+  border: 1.5px solid #eab308;
+  color: #854d0e;
+  font-weight: 700;
+}
+
+.reka-dg-emoji-strip {
+  display: flex;
+  gap: 4px;
+  padding: 5px 8px;
+  border-top: 1.5px solid #e2eefc;
+  background: #f8fbff;
+  overflow-x: auto;
+}
+
+.reka-dg-emoji-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid #cbdcf3;
+  background: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.reka-dg-chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 2px solid #bfd9fa;
+  background: #eef5ff;
+}
+
+.reka-dg-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 2px solid #0d224a;
+  background: #ffffff;
+  color: #0d224a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+
+/* ── KELİME SEÇME, LOBİ, TUR SONU VE PODYUM OVERLAYLERİ ── */
+.reka-dg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(13, 34, 74, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.reka-dg-modal-card {
+  width: min(490px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 3px solid #0d224a;
+  border-radius: 24px;
+  box-shadow: 0 10px 0 rgba(13, 34, 74, 0.25), 0 18px 40px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.reka-dg-word-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.reka-dg-word-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffe666 0%, #ffc300 100%);
+  border: 3px solid #0d224a;
+  box-shadow: 0 5px 0 #0d224a;
+  color: #0d224a;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.reka-dg-word-choice-btn strong {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.reka-dg-word-choice-btn:hover {
+  transform: translateY(-2px);
+}
+
+.reka-dg-word-choice-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0d224a;
+}
+
+/* 1., 2., 3. Podyum */
+.reka-dg-podium {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 10px 4px;
+}
+
+.reka-dg-podium-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 6px;
+  border-radius: 16px;
+  border: 2.5px solid #0d224a;
+}
+
+.reka-dg-podium-slot.rank-1 {
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+  transform: translateY(-8px);
+  box-shadow: 0 5px 0 #0d224a;
+}
+
+.reka-dg-podium-slot.rank-2 {
+  background: #e2e8f0;
+}
+
+.reka-dg-podium-slot.rank-3 {
+  background: #fed7aa;
+}
+
+.reka-dg-toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #0d224a;
+  color: #ffe14d;
+  border: 2px solid #ffe14d;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes rekaDgBlink {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* ── MOBİL UYARLAMASI ── */
+@media (max-width: 920px) {
+  .reka-dg-create-shell {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    overflow: visible;
+    min-height: auto;
+  }
+  .reka-dg-card {
+    min-height: auto;
+  }
+  .reka-dg-cat-grid {
+    flex: none;
+    height: 52dvh;
+    max-height: 52dvh;
+    min-height: 260px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+  .reka-dg-game-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(260px, 1.35fr) minmax(150px, 0.85fr);
+    padding: 6px;
+    gap: 6px;
+  }
+  .reka-dg-players-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 5px;
+  }
+  .reka-dg-player-row {
+    min-width: 132px;
+    flex-shrink: 0;
+  }
+  .reka-dg-game-top {
+    flex-wrap: wrap;
+    padding: 6px 8px;
+  }
+  .reka-dg-word-choices {
+    grid-template-columns: 1fr;
+  }
+}

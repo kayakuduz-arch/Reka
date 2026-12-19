@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" width="120" height="48">
+  <defs>
+    <radialGradient id="bloodMoonGlow" cx="42%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#D9382E" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#9A181B" stop-opacity="0.86"/>
+      <stop offset="82%" stop-color="#520A0E" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#220406" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonDisc" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E8574A"/>
+      <stop offset="45%" stop-color="#A81B20"/>
+      <stop offset="88%" stop-color="#560A0E"/>
+      <stop offset="100%" stop-color="#2E0508"/>
+    </radialGradient>
+    <linearGradient id="crestSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8A9A3"/>
+      <stop offset="50%" stop-color="#765857"/>
+      <stop offset="100%" stop-color="#B08A84"/>
+    </linearGradient>
+  </defs>
+  <!-- Ambient crimson halo -->
+  <circle cx="60" cy="20" r="22" fill="url(#bloodMoonGlow)"/>
+  <!-- Flanking thorny branches -->
+  <path d="M 10 22 Q 28 24 42 32 M 110 22 Q 92 24 78 32" fill="none" stroke="url(#crestSilver)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 22 25 L 25 20 M 32 28 L 35 24 M 98 25 L 95 20 M 88 28 L 85 24" stroke="#8C6764" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- Blood Moon sphere -->
+  <circle cx="60" cy="19" r="14.5" fill="url(#moonDisc)"/>
+  <!-- Subtle dark lunar mare shading -->
+  <ellipse cx="64" cy="16" rx="5.5" ry="4" fill="#3D0609" fill-opacity="0.45"/>
+  <ellipse cx="55" cy="22" rx="4" ry="3" fill="#4A090D" fill-opacity="0.4"/>
+  <!-- Gothic crescent silver cradle -->
+  <path d="M 43 22 C 45 33, 52 38, 60 39 C 68 38, 75 33, 77 22 C 74 30, 67 34, 60 34.5 C 53 34, 46 30, 43 22 Z" fill="url(#crestSilver)"/>
+  <path d="M 60 36 L 62.6 41.5 L 60 45.5 L 57.4 41.5 Z" fill="url(#crestSilver)"/>
+  <circle cx="60" cy="39.5" r="1.5" fill="#B51C22"/>
+  <!-- Twin silhouette bats crossing the Blood Moon -->
+  <path d="M 55 18 C 57 16, 59 17.5, 60 19 C 61 17.5, 63 16, 65 18 C 63.5 19.2, 62 20.5, 60 21.5 C 58 20.5, 56.5 19.2, 55 18 Z" fill="#120506"/>
+  <path d="M 63 12.5 C 65 11, 66.8 12, 67.5 13.2 C 68.2 12, 70 11, 72 12.5 C 70.6 13.4, 69.2 14.2, 67.5 15 C 65.8 14.2, 64.4 13.4, 63 12.5 Z" fill="#120506"/>
+</svg>

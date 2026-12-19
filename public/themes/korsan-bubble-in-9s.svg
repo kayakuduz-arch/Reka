@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <defs>
+    <linearGradient id="korsanCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#350B08" stop-opacity="0.93"/>
+      <stop offset="52%" stop-color="#220605" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#170403" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="korsanGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C89B5B"/>
+      <stop offset="50%" stop-color="#8A4B2B"/>
+      <stop offset="100%" stop-color="#C49354"/>
+    </linearGradient>
+  </defs>
+  <!-- Distressed dark crimson pirate banner body -->
+  <path d="M 16 4 L 68 3 L 104 5 L 154 3.5 L 198 5 L 224 4 Q 236 4 236 16 L 237 48 L 235.5 74 L 236 84 Q 236 96 224 96 L 176 97 L 128 95 L 78 97 L 40 95.5 L 16 96 Q 4 96 4 84 L 3 54 L 4.5 26 L 4 16 Q 4 4 16 4 Z"
+        fill="url(#korsanCrimson)" stroke="url(#korsanGoldTrim)" stroke-width="1.6"/>
+  <!-- Subtle crimson inner rim -->
+  <rect x="6.5" y="6.5" width="227" height="87" rx="11" ry="11" fill="none" stroke="#7A1C16" stroke-opacity="0.58" stroke-width="1"/>
+  <!-- 4 antique tarnished bronze corner flourishes -->
+  <path d="M 5 18 Q 5 5 18 5 M 8 14 C 10 9, 13 8, 18 8" fill="none" stroke="#CFA162" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M 235 18 Q 235 5 222 5 M 232 14 C 230 9, 227 8, 222 8" fill="none" stroke="#CFA162" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M 5 82 Q 5 95 18 95 M 8 86 C 10 91, 13 92, 18 92" fill="none" stroke="#CFA162" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M 235 82 Q 235 95 222 95 M 232 86 C 230 91, 227 92, 222 92" fill="none" stroke="#CFA162" stroke-width="1.25" stroke-linecap="round"/>
+  <circle cx="10.5" cy="10.5" r="1.2" fill="#E6C188"/>
+  <circle cx="229.5" cy="10.5" r="1.2" fill="#E6C188"/>
+  <circle cx="10.5" cy="89.5" r="1.2" fill="#E6C188"/>
+  <circle cx="229.5" cy="89.5" r="1.2" fill="#E6C188"/>
+</svg>

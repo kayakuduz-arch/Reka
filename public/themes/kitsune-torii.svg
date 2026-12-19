@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 44" width="110" height="44">
+  <defs>
+    <radialGradient id="toriiAura" cx="50%" cy="68%" r="52%">
+      <stop offset="0%" stop-color="#FF9D42" stop-opacity="0.46"/>
+      <stop offset="65%" stop-color="#C84A18" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#C84A18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="toriiRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E46B2C"/>
+      <stop offset="55%" stop-color="#B84218"/>
+      <stop offset="100%" stop-color="#76230E"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm harvest moon aura behind Torii -->
+  <ellipse cx="55" cy="30" rx="46" ry="22" fill="url(#toriiAura)"/>
+  <!-- Traditional curved top kasagi beam -->
+  <path d="M 18 10 Q 55 15.5 92 10 L 90 14.2 Q 55 19 20 14.2 Z" fill="url(#toriiRed)"/>
+  <!-- Lower nuki tie beam -->
+  <rect x="26" y="18.5" width="58" height="3.2" rx="1" fill="url(#toriiRed)"/>
+  <!-- Center gakuzuka plaque -->
+  <rect x="52.5" y="14.5" width="5" height="5.5" rx="0.8" fill="#D85B22"/>
+  <!-- Left & right hashira pillars -->
+  <rect x="35" y="14" width="4.4" height="29" rx="1" fill="url(#toriiRed)"/>
+  <rect x="70.6" y="14" width="4.4" height="29" rx="1" fill="url(#toriiRed)"/>
+</svg>

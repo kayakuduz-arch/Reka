@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 18" fill="none">
+  <!-- Pine garland along bottom edge of header -->
+  <path
+    d="M0 10 Q45 14 90 10 T180 11 T270 10 T360 11"
+    stroke="#2c4a28"
+    stroke-width="6"
+    stroke-linecap="round"
+    opacity="0.82"
+  />
+  <path
+    d="M0 11 Q60 7 120 12 T240 10 T360 12"
+    stroke="#446b38"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.72"
+  />
+  <!-- Warm glowing fairy lights & red holly berries -->
+  <circle cx="24" cy="11" r="2.6" fill="#ffd98a"/>
+  <circle cx="62" cy="9" r="2.2" fill="#d9382e"/>
+  <circle cx="96" cy="12" r="2.8" fill="#ffe19e"/>
+  <circle cx="136" cy="10" r="2.4" fill="#ffd47a"/>
+  <circle cx="176" cy="12" r="2.3" fill="#d9382e"/>
+  <circle cx="214" cy="10" r="2.8" fill="#ffe19e"/>
+  <circle cx="256" cy="12" r="2.4" fill="#ffd98a"/>
+  <circle cx="294" cy="9" r="2.2" fill="#d9382e"/>
+  <circle cx="332" cy="11" r="2.7" fill="#ffe19e"/>
+</svg>

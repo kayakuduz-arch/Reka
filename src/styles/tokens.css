@@ -1,0 +1,74 @@
+/* ============================================================================
+   Reka 0.1.1 — Mecnun Paleti & Tasarım Değişkenleri
+   ============================================================================ */
+
+:root {
+  /* Mecnun Ana Renk Paleti */
+  --mecnun-ice-white: #F4F8FA;       /* Buz beyazı — ana arka plan */
+  --mecnun-light-glacier: #D9F1F7;   /* Açık buzul mavisi — kartlar ve giriş alanları */
+  --mecnun-misty-blue: #C7E3EA;      /* Sisli mavi — ikinci seviye alanlar */
+  --mecnun-pale-sky: #B8D6E0;        /* Soluk gök mavisi — yumuşak vurgu */
+  --mecnun-pearl-gray: #D9DDE2;      /* İnci gri — ince kenarlıklar */
+  --mecnun-dusty-silver: #BCC3CB;    /* Dusty silver — pasif kenarlık / ikon */
+  --mecnun-cool-silver: #A7B0BA;     /* Soğuk gümüş — devre dışı durumlar */
+  --mecnun-smoke-blue-gray: #7D8D99; /* Duman mavisi-gri — ikincil metin */
+  --mecnun-steel-blue-gray: #5F6D78; /* Çelik mavi-gri — ana metin ve ana buton */
+
+  /* Semantik Eşlemeler */
+  --bg-page: var(--mecnun-ice-white);
+  --surface-card: #EBF5F8;
+  --surface-card-strong: var(--mecnun-light-glacier);
+  --surface-input: var(--mecnun-light-glacier);
+  --surface-input-focus: #E4F5F9;
+  --surface-secondary: var(--mecnun-misty-blue);
+  --surface-neutral: #FAFCFD;
+
+  --text-primary: var(--mecnun-steel-blue-gray);
+  --text-secondary: var(--mecnun-smoke-blue-gray);
+  --text-on-primary: var(--mecnun-ice-white);
+  --text-disabled: #8B96A1;
+
+  --border-subtle: var(--mecnun-pearl-gray);
+  --border-passive: var(--mecnun-dusty-silver);
+  --border-focus: var(--mecnun-pale-sky);
+
+  --btn-primary-bg: var(--mecnun-steel-blue-gray);
+  --btn-primary-hover: #53606A;
+  --btn-primary-active: #49555E;
+  --btn-primary-text: var(--mecnun-ice-white);
+  --btn-disabled-bg: var(--mecnun-cool-silver);
+  --btn-disabled-text: var(--mecnun-ice-white);
+
+  /* Erişilebilir Durum Renkleri (Mecnun tonlarıyla uyumlu) */
+  --status-error: #9B3B48;
+  --status-error-bg: #F8ECEE;
+  --status-error-border: #E2BCC2;
+
+  --status-success: #2F6E62;
+  --status-success-bg: #E6F4F0;
+  --status-success-border: #B5D9CF;
+
+  --status-warning: #8A6228;
+  --status-warning-bg: #F7F1E4;
+  --status-warning-border: #DFCFAF;
+
+  /* Tipografi */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Köşe Yuvarlaklıkları */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* Yumuşak Gölgeler */
+  --shadow-card: 0 14px 36px rgba(95, 109, 120, 0.08), 0 2px 8px rgba(95, 109, 120, 0.04);
+  --shadow-soft: 0 4px 14px rgba(95, 109, 120, 0.06);
+  --shadow-focus: 0 0 0 4px rgba(184, 214, 224, 0.55);
+
+  /* Geçişler */
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

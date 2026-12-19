@@ -1,0 +1,801 @@
+/* ============================================================================
+ * REKA "YALANCI KAHVEHANE" 3D — Sıcak Neon Lounge & Şeffaf Cam HUD Arayüzü
+ * ============================================================================ */
+
+.reka-lc-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0c0814;
+  color: #f8fafc;
+  font-family: inherit;
+  color-scheme: dark only;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reka-lc-scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.reka-lc-scene-host {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.reka-lc-hero-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9f1239 0%, #581c87 55%, #b45309 100%);
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  box-shadow: 0 6px 20px rgba(159, 18, 57, 0.42);
+  flex-shrink: 0;
+}
+
+/* ── ÜST HUD BAR (Referans görsel yerleşimi) ── */
+.reka-lc-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top, 10px))
+    max(12px, env(safe-area-inset-right, 12px))
+    8px
+    max(12px, env(safe-area-inset-left, 12px));
+  background: linear-gradient(180deg, rgba(10, 6, 18, 0.82) 0%, rgba(10, 6, 18, 0) 100%);
+  pointer-events: none;
+}
+
+.reka-lc-top-left,
+.reka-lc-top-center,
+.reka-lc-top-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.reka-lc-top-center {
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  max-width: 44vw;
+}
+
+.reka-lc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 12, 28, 0.78);
+  border: 1px solid rgba(216, 180, 254, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.reka-lc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 254, 0.34);
+  background: rgba(16, 12, 28, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.reka-lc-icon-btn:hover {
+  transform: scale(1.06);
+  border-color: rgba(251, 191, 36, 0.7);
+}
+
+.reka-lc-icon-btn.is-active {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #34d399;
+  color: #a7f3d0;
+}
+
+.reka-lc-maincard-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(24, 15, 40, 0.9) 0%, rgba(44, 18, 52, 0.86) 100%);
+  border: 1.5px solid rgba(245, 184, 61, 0.65);
+  box-shadow: 0 0 22px rgba(245, 184, 61, 0.22), 0 4px 16px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.reka-lc-maincard-emoji {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.reka-lc-maincard-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.reka-lc-maincard-text small {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.reka-lc-maincard-text strong {
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+}
+
+.reka-lc-status-banner {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(15, 12, 28, 0.84);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fef3c7;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.reka-lc-status-banner.is-danger {
+  background: rgba(127, 29, 29, 0.88);
+  border-color: #fb7185;
+  color: #ffe4e6;
+  animation: rekaLcPulse 1.1s infinite ease-in-out;
+}
+
+.reka-lc-status-banner.is-success {
+  background: rgba(6, 78, 59, 0.88);
+  border-color: #34d399;
+  color: #d1fae5;
+}
+
+.reka-lc-timer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde047;
+  font-variant-numeric: tabular-nums;
+}
+
+.reka-lc-timer-chip.is-urgent {
+  background: rgba(244, 63, 94, 0.36);
+  color: #fecdd3;
+}
+
+/* ── SAĞ AKSİYON BUTONLARI (Referans görseldeki dikey cam butonlar!) ── */
+.reka-lc-right-dock {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right, 14px));
+  bottom: max(118px, env(safe-area-inset-bottom, 118px));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: stretch;
+  min-width: 138px;
+}
+
+.reka-lc-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 15, 36, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, opacity 0.16s ease;
+}
+
+.reka-lc-action-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.reka-lc-action-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.reka-lc-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.reka-lc-action-btn--play {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #b45309 100%);
+  border-color: rgba(254, 240, 138, 0.75);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.42), 0 6px 20px rgba(0, 0, 0, 0.45);
+  color: #140c04;
+}
+
+.reka-lc-action-btn--challenge {
+  background: linear-gradient(135deg, #be123c 0%, #9333ea 100%);
+  border-color: rgba(251, 113, 133, 0.8);
+  box-shadow: 0 0 24px rgba(225, 29, 72, 0.46), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.reka-lc-mini-tools {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ── SOL ALT KİŞİSEL BOMBA & DURUM KARTI (Referans görsel sol-alt kartı!) ── */
+.reka-lc-self-panel {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left, 14px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 24;
+  width: 204px;
+  padding: 11px 13px;
+  border-radius: 18px;
+  background: rgba(15, 11, 28, 0.82);
+  border: 1px solid rgba(216, 180, 254, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+.reka-lc-self-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.reka-lc-self-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.reka-lc-self-meta strong {
+  display: block;
+  font-size: 12.5px;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reka-lc-self-meta span {
+  display: block;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.reka-lc-bomb-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.reka-lc-wire-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.reka-lc-wire-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.reka-lc-wire-dot.is-cut {
+  opacity: 0.22;
+  background: #3f3f46 !important;
+  border-color: #52525b;
+}
+
+/* ── ALT ORTA KART YELPAZESİ + SIRA AKIŞI ── */
+.reka-lc-bottom-stage {
+  position: absolute;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom, 8px));
+  transform: translateX(-50%);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(94vw, 620px);
+}
+
+.reka-lc-hand-fan {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px 2px;
+  pointer-events: auto;
+}
+
+.reka-lc-card-btn {
+  position: relative;
+  width: 86px;
+  height: 128px;
+  margin-left: -18px;
+  padding: 0;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+}
+
+.reka-lc-card-btn:first-child {
+  margin-left: 0;
+}
+
+.reka-lc-card-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 11px;
+  border: 1.5px solid rgba(245, 184, 61, 0.55);
+  display: block;
+}
+
+.reka-lc-card-btn:hover:not(:disabled) {
+  z-index: 12 !important;
+  filter: drop-shadow(0 14px 24px rgba(245, 184, 61, 0.45));
+}
+
+.reka-lc-card-btn.is-selected {
+  z-index: 14 !important;
+  filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.85));
+}
+
+.reka-lc-card-btn.is-selected img {
+  border: 2.5px solid #fde047;
+}
+
+.reka-lc-card-btn.is-main-match img {
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.32);
+}
+
+.reka-lc-card-order-badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #140c04;
+  font-size: 12px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fffbeb;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.reka-lc-turn-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(15, 11, 28, 0.84);
+  border: 1px solid rgba(216, 180, 254, 0.3);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.reka-lc-turn-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 3px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.reka-lc-turn-node.is-current {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #fef3c7;
+  font-weight: 800;
+}
+
+.reka-lc-turn-node.is-dead {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+/* ── BOMBA KABLO KESME PANELİ (Masa bombasına odaklanınca altta şık bar) ── */
+.reka-lc-wire-dock {
+  position: absolute;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: rgba(20, 10, 24, 0.9);
+  border: 1.5px solid rgba(244, 63, 94, 0.65);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 36px rgba(225, 29, 72, 0.35), 0 12px 30px rgba(0, 0, 0, 0.6);
+  max-width: 92vw;
+}
+
+.reka-lc-wire-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fecdd3;
+  text-align: center;
+}
+
+.reka-lc-wire-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.reka-lc-wire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid currentColor;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease;
+}
+
+.reka-lc-wire-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.reka-lc-wire-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* ── EMOJİ VE SOHBET KÜÇÜK PENCERELERİ (3D sahneyi kapatmaz) ── */
+.reka-lc-emote-popover {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right, 14px));
+  bottom: max(295px, env(safe-area-inset-bottom, 295px));
+  z-index: 32;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(15, 11, 28, 0.92);
+  border: 1px solid rgba(216, 180, 254, 0.38);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.reka-lc-emote-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.reka-lc-emote-item span:first-child {
+  font-size: 20px;
+}
+
+.reka-lc-emote-item:hover {
+  background: rgba(245, 184, 61, 0.22);
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.reka-lc-chat-drawer {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right, 14px));
+  top: 62px;
+  bottom: 120px;
+  width: min(300px, 84vw);
+  z-index: 34;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: rgba(14, 10, 26, 0.92);
+  border: 1px solid rgba(216, 180, 254, 0.36);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.reka-lc-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.reka-lc-chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.reka-lc-chat-msg {
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  line-height: 1.35;
+}
+
+.reka-lc-chat-msg strong {
+  color: #fde68a;
+  margin-right: 5px;
+}
+
+.reka-lc-chat-msg.is-system {
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+  font-style: italic;
+}
+
+.reka-lc-quick-chips {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 6px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reka-lc-quick-chip {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fef3c7;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.reka-lc-chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.reka-lc-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 12.5px;
+  outline: none;
+}
+
+/* ── AYARLAR & LOBİ / ZAFER CAM KARTLARI ── */
+.reka-lc-settings-popover {
+  position: absolute;
+  top: 56px;
+  right: max(12px, env(safe-area-inset-right, 12px));
+  z-index: 36;
+  width: 248px;
+  padding: 13px;
+  border-radius: 16px;
+  background: rgba(15, 11, 28, 0.94);
+  border: 1px solid rgba(216, 180, 254, 0.38);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reka-lc-quality-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.reka-lc-quality-btn {
+  padding: 6px 4px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reka-lc-quality-btn.is-active {
+  background: rgba(245, 184, 61, 0.25);
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+
+.reka-lc-overlay-center {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 5, 14, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.reka-lc-glass-card {
+  width: min(420px, 92vw);
+  max-height: 86dvh;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(16, 12, 30, 0.92);
+  border: 1.5px solid rgba(245, 184, 61, 0.45);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reka-lc-lobby-players {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reka-lc-lobby-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.reka-lc-toast {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(15, 11, 28, 0.94);
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  color: #fef3c7;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes rekaLcPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(244, 63, 94, 0.78);
+  }
+}
+
+/* Mobil ve dar ekran uyarlaması */
+@media (max-width: 720px) {
+  .reka-lc-self-panel {
+    width: 156px;
+    padding: 8px 10px;
+    bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  }
+  .reka-lc-card-btn {
+    width: 68px;
+    height: 102px;
+    margin-left: -15px;
+  }
+  .reka-lc-right-dock {
+    min-width: 116px;
+    bottom: max(112px, env(safe-area-inset-bottom, 112px));
+  }
+  .reka-lc-action-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .reka-lc-maincard-text strong {
+    font-size: 12px;
+  }
+  .reka-lc-turn-strip {
+    display: none;
+  }
+}

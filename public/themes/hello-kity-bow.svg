@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 34" fill="none">
+  <defs>
+    <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2a2b6"/>
+      <stop offset="52%" stop-color="#d87088"/>
+      <stop offset="100%" stop-color="#b85069"/>
+    </linearGradient>
+    <linearGradient id="knotGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7b7c7"/>
+      <stop offset="100%" stop-color="#c95e77"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#5e2131" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <g transform="rotate(20 24 17)" filter="url(#softShadow)">
+    <!-- Soft pastel sticker halo -->
+    <path d="M21 14.5 C16.5 8.5 7 6.8 5.2 12.2 C3.6 17 5.2 23.2 10.6 24.4 C15.2 25.4 19.2 21.8 21.2 19.2 C22.5 20.6 25.5 20.6 26.8 19.2 C28.8 21.8 32.8 25.4 37.4 24.4 C42.8 23.2 44.4 17 42.8 12.2 C41 6.8 31.5 8.5 27 14.5 C25.6 12.8 22.4 12.8 21 14.5 Z"
+          fill="#fff1f5" stroke="#fff1f5" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Left bow wing -->
+    <path d="M21.4 15.2 C17 9.4 8.2 7.8 6.4 12.8 C4.9 17 6.3 22.4 11.2 23.4 C15.4 24.3 19.4 20.8 21.5 18.4 Z"
+          fill="url(#bowGrad)" stroke="#682738" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Right bow wing -->
+    <path d="M26.6 15.2 C31 9.4 39.8 7.8 41.6 12.8 C43.1 17 41.7 22.4 36.8 23.4 C32.6 24.3 28.6 20.8 26.5 18.4 Z"
+          fill="url(#bowGrad)" stroke="#682738" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Inner folds -->
+    <ellipse cx="15.8" cy="16.8" rx="3.2" ry="1.8" transform="rotate(-10 15.8 16.8)" fill="#f8c2d0" opacity="0.72" stroke="#682738" stroke-width="1"/>
+    <ellipse cx="32.2" cy="16.8" rx="3.2" ry="1.8" transform="rotate(10 32.2 16.8)" fill="#f8c2d0" opacity="0.72" stroke="#682738" stroke-width="1"/>
+    <!-- Center knot -->
+    <ellipse cx="24" cy="17" rx="4.6" ry="4.4" fill="url(#knotGrad)" stroke="#682738" stroke-width="1.5"/>
+    <!-- Cute specular dots -->
+    <circle cx="22.8" cy="15.4" r="1.1" fill="#fff3f6" opacity="0.82"/>
+    <circle cx="11.2" cy="13.2" r="1.0" fill="#fff3f6" opacity="0.65"/>
+    <circle cx="36.8" cy="13.2" r="1.0" fill="#fff3f6" opacity="0.65"/>
+  </g>
+</svg>

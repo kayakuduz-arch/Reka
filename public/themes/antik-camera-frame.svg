@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <defs>
+    <linearGradient id="camMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8B274"/>
+      <stop offset="50%" stop-color="#9B6F3C"/>
+      <stop offset="100%" stop-color="#CFA463"/>
+    </linearGradient>
+    <radialGradient id="camFill" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#5B3117"/>
+      <stop offset="65%" stop-color="#3B1D0C"/>
+      <stop offset="100%" stop-color="#271105"/>
+    </radialGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="41" height="41" rx="10" fill="url(#camFill)" stroke="url(#camMetal)" stroke-width="1.7"/>
+  <rect x="4.5" y="4.5" width="35" height="35" rx="7.5" fill="none" stroke="#C89F60" stroke-opacity="0.48" stroke-width="0.9"/>
+</svg>

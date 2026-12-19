@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" width="180" height="56">
+  <defs>
+    <linearGradient id="mapleGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB152"/>
+      <stop offset="60%" stop-color="#E36420"/>
+      <stop offset="100%" stop-color="#A83214"/>
+    </linearGradient>
+  </defs>
+  <!-- Delicate dark autumn branch drooping from top -->
+  <path d="M 10 0 C 38 14, 72 28, 124 44 M 52 20 C 74 16, 94 12, 118 6 M 86 32 C 104 38, 122 46, 142 52"
+        fill="none" stroke="#4D2414" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+  <!-- Glowing autumn sakura/maple blossoms -->
+  <g fill="url(#mapleGlow)" opacity="0.92">
+    <path d="M 62 12 L 66 20 L 75 18 L 69 25 L 74 33 L 65 29 L 58 35 L 59 26 L 51 22 L 60 20 Z"/>
+    <path d="M 96 26 L 99 32 L 106 31 L 101 36 L 104 42 L 98 39 L 92 43 L 93 37 L 87 34 L 94 32 Z" opacity="0.86"/>
+    <path d="M 122 36 L 125 41 L 130 40 L 126 44 L 128 49 L 123 47 L 119 50 L 120 45 L 115 43 L 121 41 Z" opacity="0.82"/>
+    <circle cx="44" cy="18" r="2.2" fill="#FFA648"/>
+    <circle cx="80" cy="14" r="2.0" fill="#FF8C36"/>
+    <circle cx="110" cy="14" r="1.8" fill="#FFB862"/>
+  </g>
+</svg>

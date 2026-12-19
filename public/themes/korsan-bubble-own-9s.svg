@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <defs>
+    <linearGradient id="korsanParchment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B1A08C" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#A08B76" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#8B7560" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="korsanBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC28C"/>
+      <stop offset="45%" stop-color="#B08850"/>
+      <stop offset="100%" stop-color="#76552B"/>
+    </linearGradient>
+    <radialGradient id="korsanVignette" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2B1A0D" stop-opacity="0.34"/>
+    </radialGradient>
+  </defs>
+  <!-- Torn weathered parchment body -->
+  <path d="M 16 4 L 62 3 L 88 5 L 138 3.5 L 182 5 L 224 4 Q 236 4 236 16 L 237 46 L 235.5 72 L 236 84 Q 236 96 224 96 L 178 97 L 132 95 L 82 97 L 42 95.5 L 16 96 Q 4 96 4 84 L 3 56 L 4.5 28 L 4 16 Q 4 4 16 4 Z"
+        fill="url(#korsanParchment)" stroke="url(#korsanBrass)" stroke-width="1.8"/>
+  <!-- Aged edge vignette -->
+  <rect x="4" y="4" width="232" height="92" rx="14" ry="14" fill="url(#korsanVignette)"/>
+  <!-- Inner aged ink hairline -->
+  <rect x="7" y="7" width="226" height="86" rx="11" ry="11" fill="none" stroke="#4D3721" stroke-opacity="0.36" stroke-width="0.9"/>
+  <!-- 4 ornate antique brass corner curls -->
+  <path d="M 5 18 Q 5 5 18 5 M 8 15 C 10 9, 13 8, 19 8" fill="none" stroke="#E5C891" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M 235 18 Q 235 5 222 5 M 232 15 C 230 9, 227 8, 221 8" fill="none" stroke="#E5C891" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M 5 82 Q 5 95 18 95 M 8 85 C 10 91, 13 92, 19 92" fill="none" stroke="#E5C891" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M 235 82 Q 235 95 222 95 M 232 85 C 230 91, 227 92, 221 92" fill="none" stroke="#E5C891" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="10.5" cy="10.5" r="1.4" fill="#F0D8A6"/>
+  <circle cx="229.5" cy="10.5" r="1.4" fill="#F0D8A6"/>
+  <circle cx="10.5" cy="89.5" r="1.4" fill="#F0D8A6"/>
+  <circle cx="229.5" cy="89.5" r="1.4" fill="#F0D8A6"/>
+</svg>

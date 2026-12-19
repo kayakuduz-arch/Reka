@@ -1,0 +1,941 @@
+/* ============================================================================
+   REKA – KÖSTEBEK KİM? (Beyaz, Açık Mavi, Canlı Mavi, Sarı & Lacivert Tema)
+   ============================================================================ */
+
+.mole-page {
+  --mole-navy: #0f2454;
+  --mole-blue: #1d6df2;
+  --mole-blue-bright: #2b82ff;
+  --mole-sky: #e7f3ff;
+  --mole-sky-soft: #f4f9ff;
+  --mole-yellow: #ffd43b;
+  --mole-yellow-deep: #f59f00;
+  --mole-white: #ffffff;
+  --mole-muted: #52658c;
+  --mole-border: #13316b;
+  --mole-danger: #ef4444;
+  --mole-success: #10b981;
+
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  background: radial-gradient(circle at top center, #d9ecff 0%, #eef6ff 42%, #f8fbff 100%);
+  color: var(--mole-navy);
+  font-family: inherit;
+  padding: 16px 14px 40px;
+}
+
+.mole-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Üst Şerit */
+.mole-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mole-banner-title {
+  background: linear-gradient(135deg, #1d6df2 0%, #2b82ff 100%);
+  color: #ffffff;
+  border: 3px solid var(--mole-navy);
+  border-radius: 18px;
+  padding: 10px 22px;
+  box-shadow: 0 5px 0 var(--mole-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mole-banner-title h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.mole-banner-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dbeafe;
+  display: block;
+}
+
+.mole-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Kartlar & Butonlar */
+.mole-card {
+  background: var(--mole-white);
+  border: 3px solid var(--mole-navy);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(15, 36, 84, 0.14);
+  overflow: hidden;
+}
+
+.mole-card-header {
+  background: linear-gradient(90deg, #1d6df2 0%, #3b8eff 100%);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-bottom: 3px solid var(--mole-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mole-card-header h2,
+.mole-card-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mole-card-body {
+  padding: 16px 18px;
+}
+
+.mole-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2.5px solid var(--mole-navy);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+  box-shadow: 0 4px 0 var(--mole-navy);
+  background: var(--mole-white);
+  color: var(--mole-navy);
+}
+
+.mole-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--mole-navy);
+}
+
+.mole-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--mole-navy);
+}
+
+.mole-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mole-btn-yellow {
+  background: linear-gradient(180deg, #ffe066 0%, #ffd43b 100%);
+  color: var(--mole-navy);
+}
+
+.mole-btn-blue {
+  background: linear-gradient(180deg, #3b8eff 0%, #1d6df2 100%);
+  color: #ffffff;
+}
+
+.mole-btn-danger {
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+  color: #ffffff;
+}
+
+.mole-btn-success {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+  color: #ffffff;
+}
+
+.mole-btn-soft {
+  background: var(--mole-sky);
+  color: var(--mole-navy);
+  box-shadow: 0 3px 0 rgba(15, 36, 84, 0.2);
+}
+
+.mole-btn-sm {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  border-radius: 11px;
+  box-shadow: 0 3px 0 var(--mole-navy);
+}
+
+.mole-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--mole-yellow);
+  color: var(--mole-navy);
+  border: 2px solid var(--mole-navy);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.mole-badge-blue {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #1d6df2;
+}
+
+.mole-badge-red {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #dc2626;
+}
+
+.mole-badge-green {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #10b981;
+}
+
+/* Oda Oluşturma Grid */
+.mole-create-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .mole-create-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mole-mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mole-mode-card {
+  border: 2.5px solid #93c5fd;
+  background: var(--mole-sky-soft);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  color: var(--mole-navy);
+}
+
+.mole-mode-card.active {
+  border-color: var(--mole-navy);
+  background: linear-gradient(180deg, #fff8d6 0%, #ffe680 100%);
+  box-shadow: 0 4px 0 var(--mole-navy);
+}
+
+.mole-mode-card strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.mole-mode-card span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--mole-muted);
+  line-height: 1.35;
+}
+
+.mole-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.mole-field label {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--mole-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mole-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mole-chip {
+  border: 2px solid #93c5fd;
+  background: #f0f7ff;
+  color: var(--mole-navy);
+  border-radius: 11px;
+  padding: 6px 11px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.mole-chip.active {
+  background: var(--mole-blue);
+  color: #ffffff;
+  border-color: var(--mole-navy);
+  box-shadow: 0 2px 0 var(--mole-navy);
+}
+
+.mole-input {
+  width: 100%;
+  border: 2.5px solid var(--mole-navy);
+  border-radius: 13px;
+  padding: 10px 13px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--mole-navy);
+  background: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.mole-input:focus {
+  box-shadow: 0 0 0 3px rgba(29, 109, 242, 0.25);
+}
+
+/* 50 Kategori Seçim Grid */
+.mole-cat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.mole-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  align-content: start;
+  gap: 10px;
+  min-height: 260px;
+  max-height: min(520px, 56dvh);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  padding: 2px 6px 10px 2px;
+}
+
+.mole-cat-tile {
+  position: relative;
+  border: 2.5px solid #bfdbfe;
+  background: #f8fbff;
+  border-radius: 16px;
+  padding: 11px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  color: var(--mole-navy);
+}
+
+.mole-cat-tile.selected {
+  border-color: var(--mole-blue);
+  background: #e8f3ff;
+  box-shadow: 0 3px 0 #1d6df2;
+}
+
+.mole-cat-check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--mole-blue);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.mole-cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  border: 2.5px solid var(--mole-navy);
+}
+
+.mole-cat-name {
+  font-size: 0.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.mole-cat-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--mole-muted);
+}
+
+/* Maç Ekranı Düzeni */
+.mole-stage-bar {
+  background: var(--mole-white);
+  border: 3px solid var(--mole-navy);
+  border-radius: 18px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mole-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--mole-yellow);
+  border: 2.5px solid var(--mole-navy);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.mole-timer-pill.urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #dc2626;
+  animation: molePulse 0.8s infinite;
+}
+
+@keyframes molePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.mole-match-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr 310px;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .mole-match-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Oyuncu Listesi */
+.mole-player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mole-player-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 2px solid #cfe2ff;
+  background: #f8fbff;
+}
+
+.mole-player-row.active-speaker {
+  border-color: var(--mole-blue);
+  background: #e0f0ff;
+  box-shadow: 0 3px 0 var(--mole-blue);
+}
+
+.mole-player-row.eliminated {
+  opacity: 0.56;
+  background: #f1f5f9;
+  border-style: dashed;
+}
+
+.mole-player-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.mole-player-name {
+  font-size: 0.88rem;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mole-player-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mole-muted);
+}
+
+/* Gizli Rol Kartı (Aşama 1) */
+.mole-secret-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 18px;
+  gap: 16px;
+}
+
+.mole-secret-card {
+  width: 100%;
+  max-width: 440px;
+  border: 3.5px solid var(--mole-navy);
+  border-radius: 26px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 0 var(--mole-navy);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.mole-secret-card.concealed {
+  background: linear-gradient(135deg, #1d6df2 0%, #0f2454 100%);
+  color: #ffffff;
+}
+
+.mole-secret-card.civilian {
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+  color: var(--mole-navy);
+}
+
+.mole-secret-card.mole-classic {
+  background: linear-gradient(135deg, #0f2454 0%, #1e3a8a 60%, #b91c1c 100%);
+  color: #ffffff;
+}
+
+.mole-secret-card.mole-close {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef08a 100%);
+  color: var(--mole-navy);
+}
+
+.mole-secret-word-big {
+  font-size: 2.2rem;
+  font-weight: 950;
+  letter-spacing: 0.03em;
+  margin: 10px 0;
+  word-break: break-word;
+}
+
+/* İpucu Panosu */
+.mole-speaker-ribbon {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.mole-speaker-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #bfdbfe;
+  background: #f8fbff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.mole-speaker-chip.speaking {
+  background: var(--mole-yellow);
+  border-color: var(--mole-navy);
+  box-shadow: 0 3px 0 var(--mole-navy);
+}
+
+.mole-speaker-chip.done {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.mole-clues-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.mole-clue-bubble {
+  border: 2px solid #bfdbfe;
+  background: #f4f9ff;
+  border-radius: 14px;
+  padding: 10px 13px;
+}
+
+.mole-clue-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #1e40af;
+  margin-bottom: 4px;
+}
+
+.mole-clue-bubble-text {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--mole-navy);
+}
+
+/* Oylama Kartları */
+.mole-vote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 10px;
+}
+
+.mole-vote-card {
+  border: 2.5px solid #93c5fd;
+  background: #f8fbff;
+  border-radius: 18px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  color: var(--mole-navy);
+}
+
+.mole-vote-card:hover:not(:disabled) {
+  border-color: var(--mole-blue);
+  transform: translateY(-2px);
+}
+
+.mole-vote-card.selected {
+  border-color: #dc2626;
+  background: #fef2f2;
+  box-shadow: 0 4px 0 #dc2626;
+}
+
+/* Sohbet Paneli */
+.mole-chat-box {
+  display: flex;
+  flex-direction: column;
+  height: 460px;
+}
+
+.mole-chat-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fbff;
+}
+
+.mole-chat-msg {
+  padding: 8px 11px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1.5px solid #dbeafe;
+  font-size: 0.85rem;
+}
+
+.mole-chat-msg.system {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+  font-weight: 800;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.mole-chat-msg.clue {
+  background: #fef9c3;
+  border-color: #facc15;
+}
+
+.mole-chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-top: 2px solid #dbeafe;
+  background: #ffffff;
+}
+
+.mole-emote-bar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1.5px solid #e2e8f0;
+  overflow-x: auto;
+  background: #f8fbff;
+}
+
+.mole-emote-btn {
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 4px 9px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.mole-emote-btn:hover {
+  border-color: var(--mole-blue);
+  transform: scale(1.1);
+}
+
+/* Yüzen Emoji Bildirimi */
+.mole-floating-emotes {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.mole-floating-emote-pill {
+  background: var(--mole-navy);
+  color: #ffffff;
+  border: 2px solid var(--mole-yellow);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  box-shadow: 0 6px 16px rgba(15, 36, 84, 0.25);
+  animation: moleFloatUp 0.25s ease-out;
+}
+
+@keyframes moleFloatUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Sonuç Ekranı Animasyonu */
+.mole-results-hero {
+  background: linear-gradient(135deg, #0f2454 0%, #1d6df2 100%);
+  color: #ffffff;
+  padding: 26px 20px;
+  text-align: center;
+  border-bottom: 3px solid var(--mole-navy);
+  animation: moleRevealPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes moleRevealPop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mole-results-words {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.mole-results-word-pill {
+  background: #ffffff;
+  color: var(--mole-navy);
+  border: 2.5px solid var(--mole-yellow);
+  border-radius: 16px;
+  padding: 10px 18px;
+  min-width: 170px;
+}
+
+.mole-results-word-pill small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--mole-muted);
+  text-transform: uppercase;
+}
+
+.mole-results-word-pill strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 950;
+  margin-top: 2px;
+}
+
+/* Modal */
+.mole-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 36, 84, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 90;
+}
+
+.mole-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  background: #ffffff;
+  border: 3px solid var(--mole-navy);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(15, 36, 84, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mole-modal-header {
+  background: linear-gradient(90deg, #1d6df2 0%, #3b8eff 100%);
+  color: #ffffff;
+  padding: 14px 18px;
+  border-bottom: 3px solid var(--mole-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mole-modal-header h3 {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.mole-icon-close {
+  border: 2px solid var(--mole-navy);
+  background: #ffffff;
+  color: var(--mole-navy);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.mole-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mole-modal-footer {
+  padding: 12px 18px;
+  border-top: 2px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mole-rule-box {
+  background: #f4f9ff;
+  border: 2px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.mole-rule-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--mole-navy);
+}
+
+.mole-rule-box p,
+.mole-rule-box li {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #1e3a5f;
+}
+
+.mole-rule-box ol {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+
+.mole-alert {
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 2px solid;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.mole-alert-error {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+.mole-alert-warn {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.mole-alert-info {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+/* Oda Kodu Kutusu */
+.mole-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #eff6ff;
+  border: 2.5px dashed var(--mole-blue);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+
+.mole-code-value {
+  font-size: 1.35rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  color: var(--mole-navy);
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+*.jks
+*.keystore
+android/local.properties
+android/app/reka-release.jks
+release/
+supabase/.temp/

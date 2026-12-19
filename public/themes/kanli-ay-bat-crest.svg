@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 28" width="110" height="28">
+  <defs>
+    <linearGradient id="batMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4B8B1"/>
+      <stop offset="50%" stop-color="#8B6B68"/>
+      <stop offset="100%" stop-color="#4A3434"/>
+    </linearGradient>
+  </defs>
+  <!-- Flanking gothic thorny filigree wings -->
+  <path d="M 6 12 Q 20 8 34 13 Q 22 17 12 15" fill="none" stroke="#8C6763" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M 104 12 Q 90 8 76 13 Q 88 17 98 15" fill="none" stroke="#8C6763" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- Ornate winged gothic bat crest -->
+  <path fill="url(#batMetal)" stroke="#231212" stroke-width="0.9" stroke-linejoin="round"
+    d="M 55 7 L 57.2 4.5 L 58 8.5 C 63 7, 70 5.5, 76 9.5 C 72 12, 69 14.5, 67.5 18 C 65 16, 62.5 15.8, 60.5 18.5 C 58.8 17, 56.8 17.5, 55 21.5 C 53.2 17.5, 51.2 17, 49.5 18.5 C 47.5 15.8, 45 16, 42.5 18 C 41 14.5, 38 12, 34 9.5 C 40 5.5, 47 7, 52 8.5 L 52.8 4.5 Z"/>
+  <!-- Crimson ruby center gem -->
+  <circle cx="55" cy="13.2" r="2.1" fill="#B81E24" stroke="#E5C8C0" stroke-width="0.6"/>
+</svg>

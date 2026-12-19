@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+  <defs>
+    <linearGradient id="brassStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4AC6D"/>
+      <stop offset="50%" stop-color="#A67A44"/>
+      <stop offset="100%" stop-color="#C89D5E"/>
+    </linearGradient>
+    <g id="cornerFiligree">
+      <!-- Outer & inner corner bracket -->
+      <path d="M 3 22 L 3 10 Q 3 3 10 3 L 24 3" fill="none" stroke="url(#brassStroke)" stroke-width="1.35" stroke-linecap="round"/>
+      <path d="M 6.5 22 L 6.5 11.5 Q 6.5 6.5 11.5 6.5 L 24 6.5" fill="none" stroke="#C89E5E" stroke-opacity="0.58" stroke-width="0.85" stroke-linecap="round"/>
+      <!-- Victorian scrollwork curl nestled into corner -->
+      <path d="M 4.5 14.5 C 4.5 9.2 9.2 4.5 14.5 4.5 C 12.2 7.2 10.0 9.4 9.2 11.5 C 11.4 10.6 14.2 9.2 17.5 8.5 C 15.2 10.5 13.4 11.8 11.8 12.2 C 10.2 12.6 8.8 14.4 8.5 17.5 C 7.6 14.8 6.4 13.0 4.5 14.5 Z"
+            fill="#C79E5F" fill-opacity="0.82"/>
+      <!-- Corner accent dot & leaf curl -->
+      <circle cx="8.8" cy="8.8" r="1.45" fill="#E3BF82"/>
+      <path d="M 15 4.5 C 18.5 4.5 20.5 6.2 21.5 8.2 C 19.6 7.8 17.8 7.5 15.5 7.5" fill="none" stroke="#C99F60" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M 4.5 15 C 4.5 18.5 6.2 20.5 8.2 21.5 C 7.8 19.6 7.5 17.8 7.5 15.5" fill="none" stroke="#C99F60" stroke-width="0.9" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Straight connecting outer & inner double brass rails -->
+  <line x1="24" y1="3" x2="216" y2="3" stroke="url(#brassStroke)" stroke-width="1.35"/>
+  <line x1="24" y1="6.5" x2="216" y2="6.5" stroke="#C89E5E" stroke-opacity="0.52" stroke-width="0.8"/>
+
+  <line x1="24" y1="77" x2="216" y2="77" stroke="url(#brassStroke)" stroke-width="1.35"/>
+  <line x1="24" y1="73.5" x2="216" y2="73.5" stroke="#C89E5E" stroke-opacity="0.52" stroke-width="0.8"/>
+
+  <line x1="3" y1="22" x2="3" y2="58" stroke="url(#brassStroke)" stroke-width="1.35"/>
+  <line x1="6.5" y1="22" x2="6.5" y2="58" stroke="#C89E5E" stroke-opacity="0.52" stroke-width="0.8"/>
+
+  <line x1="237" y1="22" x2="237" y2="58" stroke="url(#brassStroke)" stroke-width="1.35"/>
+  <line x1="233.5" y1="22" x2="233.5" y2="58" stroke="#C89E5E" stroke-opacity="0.52" stroke-width="0.8"/>
+
+  <!-- 4 symmetric ornate brass corners (never stretched in 9-slice!) -->
+  <use href="#cornerFiligree"/>
+  <use href="#cornerFiligree" transform="translate(240 0) scale(-1 1)"/>
+  <use href="#cornerFiligree" transform="translate(0 80) scale(1 -1)"/>
+  <use href="#cornerFiligree" transform="translate(240 80) scale(-1 -1)"/>
+</svg>

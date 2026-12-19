@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 56" fill="none">
+  <defs>
+    <linearGradient id="kahveLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c99b6a" stop-opacity="0.88"/>
+      <stop offset="60%" stop-color="#9e6d44" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#6e4425" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+  <!-- Graceful curved coffee branch stem -->
+  <path d="M 3 52 C 7 38, 12 24, 24 6" stroke="url(#kahveLeaf)" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Coffee leaves along left/right of stem -->
+  <path d="M 8 44 C 2 40, 1 33, 6 29 C 10 33, 11 40, 8 44 Z" fill="url(#kahveLeaf)"/>
+  <path d="M 10 42 C 16 40, 21 36, 22 30 C 17 31, 12 36, 10 42 Z" fill="url(#kahveLeaf)"/>
+  <path d="M 13 30 C 7 26, 7 19, 12 15 C 16 19, 16 25, 13 30 Z" fill="url(#kahveLeaf)"/>
+  <path d="M 15 28 C 21 26, 26 22, 28 16 C 22 17, 17 22, 15 28 Z" fill="url(#kahveLeaf)"/>
+  <path d="M 19 16 C 14 12, 15 6, 21 3 C 24 7, 23 12, 19 16 Z" fill="url(#kahveLeaf)"/>
+  <path d="M 21 14 C 27 13, 32 10, 34 5 C 28 5, 24 9, 21 14 Z" fill="url(#kahveLeaf)"/>
+  <!-- Tiny coffee berries -->
+  <circle cx="15" cy="48" r="2.1" fill="#b88352" opacity="0.8"/>
+  <circle cx="24" cy="36" r="1.8" fill="#c79564" opacity="0.72"/>
+</svg>

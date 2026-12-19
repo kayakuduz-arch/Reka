@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 24" width="140" height="24">
+  <defs>
+    <linearGradient id="crestCopper" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A6745D" stop-opacity="0.2"/>
+      <stop offset="30%" stop-color="#DFB198"/>
+      <stop offset="50%" stop-color="#F6D5C0"/>
+      <stop offset="70%" stop-color="#DFB198"/>
+      <stop offset="100%" stop-color="#A6745D" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <!-- Symmetrical delicate filigree tendrils -->
+  <path d="M 8 11 C 28 11, 44 10.5, 58 7.5 C 50 12.5, 42 15, 32 14.2" fill="none" stroke="url(#crestCopper)" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M 132 11 C 112 11, 96 10.5, 82 7.5 C 90 12.5, 98 15, 108 14.2" fill="none" stroke="url(#crestCopper)" stroke-width="1.15" stroke-linecap="round"/>
+  <!-- Center gothic rose-copper fleur/diamond ornament -->
+  <path d="M 70 2.5 C 72 7.5, 76 9.5, 81 11 C 76 12.5, 72 15.5, 70 21.5 C 68 15.5, 64 12.5, 59 11 C 64 9.5, 68 7.5, 70 2.5 Z"
+        fill="url(#crestCopper)" stroke="#2A1711" stroke-width="0.6"/>
+  <circle cx="70" cy="11" r="1.5" fill="#FFF0E4"/>
+</svg>

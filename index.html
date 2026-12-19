@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F4F8FA" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('reka_app_theme_v1') === 'dark') {
+            var r = document.documentElement;
+            r.setAttribute('data-app-theme', 'dark');
+            r.classList.add('reka-dark');
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute('content', '#0B0E11');
+            var cs = document.querySelector('meta[name="color-scheme"]');
+            if (cs) cs.setAttribute('content', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Reka — Kendin gibi paylaşabileceğin sosyal alan."
+    />
+    <title>reka — Kendin gibi paylaşabileceğin sosyal alan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@600;700&family=Cinzel:wght@600;700&family=Comfortaa:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Kalam:wght@400;700&family=Merriweather:wght@400;700&family=Montserrat:ital,wght@0,700;1,800&family=Oswald:wght@600;700&family=Outfit:wght@500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poiret+One&family=Quicksand:wght@600;700&family=Righteous&family=Rubik:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alex+Brush&family=Alfa+Slab+One&family=Amatic+SC:wght@700&family=Archivo+Black&family=Audiowide&family=Bad+Script&family=Bangers&family=Barlow+Condensed:ital,wght@0,700;1,800&family=Black+Ops+One&family=Bodoni+Moda:ital,wght@0,700;1,700&family=Bungee&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700&family=Creepster&family=DM+Serif+Display:ital@0;1&family=Fira+Code:wght@600;700&family=Fraunces:ital,wght@0,700;1,700&family=Fredericka+the+Great&family=Great+Vibes&family=Indie+Flower&family=Josefin+Sans:wght@400;700&family=Kaushan+Script&family=Lexend:wght@600;800&family=Libre+Baskerville:ital,wght@0,700;1,400&family=Lilita+One&family=Lobster&family=Major+Mono+Display&family=Marck+Script&family=Monoton&family=Neucha&family=Orbitron:wght@600;800&family=Permanent+Marker&family=Prata&family=Press+Start+2P&family=Raleway:ital,wght@0,300;0,800;1,700&family=Rubik+Mono+One&family=Russo+One&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Sora:wght@600;800&family=Special+Elite&family=Spectral:ital,wght@0,600;1,600&family=Staatliches&family=Syncopate:wght@700&family=Teko:wght@600;700&family=Titan+One&family=Unbounded:wght@600;800&family=Urbanist:wght@300;800&family=VT323&family=Vollkorn:ital,wght@0,700;1,700&family=Yellowtail&family=Yeseva+One&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body>
+    <div id="root">
+      <div
+        style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg-page,#F4F8FA);"
+      >
+        <div
+          style="width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#5F6D78 0%,#748896 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(95,109,120,0.28);"
+        >
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5.5 18.5V8.5C5.5 6.84315 6.84315 5.5 8.5 5.5H13.5C15.9853 5.5 18 7.51472 18 10C18 12.1636 16.4728 13.9708 14.4366 14.403L18.2 18.5"
+              stroke="#F4F8FA"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="9.8" cy="10" r="1.4" fill="#D9F1F7" />
+          </svg>
+        </div>
+        <span
+          style="font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:-0.04em;color:var(--text-primary,#5F6D78);"
+        >
+          reka
+        </span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

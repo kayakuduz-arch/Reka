@@ -1,0 +1,27 @@
+# Reka 0.1.1 — Supabase Project Configuration (CLI / Reference)
+project_id = "ybetewwsqjvsvrafpnhj"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = [
+  "http://localhost:5173/auth/callback",
+  "http://127.0.0.1:5173/auth/callback"
+]
+enable_signup = true
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.template.confirmation]
+subject = "Reka doğrulama kodun: {{ .Token }}"
+content_path = "./supabase/templates/confirm_signup.html"
+
+[auth.email.template.recovery]
+subject = "Reka şifre sıfırlama kodun: {{ .Token }}"
+content_path = "./supabase/templates/reset_password.html"

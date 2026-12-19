@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <defs>
+    <linearGradient id="ozgurlukVelvet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161411" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#0E0D0B" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#090807" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="ozgurlukGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAD09C"/>
+      <stop offset="28%" stop-color="#BA9355"/>
+      <stop offset="55%" stop-color="#F1DAAC"/>
+      <stop offset="82%" stop-color="#9B753E"/>
+      <stop offset="100%" stop-color="#E2C48A"/>
+    </linearGradient>
+    <linearGradient id="ozgurlukInnerSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DFB2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9A743B" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle outer ebony shadow rim for separation on parchment -->
+  <rect x="1.8" y="1.8" width="236.4" height="96.4" rx="20" ry="20" fill="#060504" fill-opacity="0.92"/>
+  <!-- Deep obsidian matte velvet body + crisp burnished antique gold border -->
+  <rect x="3.2" y="3.2" width="233.6" height="93.6" rx="18.5" ry="18.5" fill="url(#ozgurlukVelvet)" stroke="url(#ozgurlukGoldRim)" stroke-width="1.45"/>
+  <!-- Ultra-fine inner antique gold sheen hairline -->
+  <rect x="5.4" y="5.4" width="229.2" height="89.2" rx="16.5" ry="16.5" fill="none" stroke="url(#ozgurlukInnerSheen)" stroke-width="0.65"/>
+</svg>

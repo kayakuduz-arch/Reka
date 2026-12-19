@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
+  <defs>
+    <linearGradient id="gothMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B08C85"/>
+      <stop offset="48%" stop-color="#6F4C4B"/>
+      <stop offset="100%" stop-color="#9A726E"/>
+    </linearGradient>
+    <g id="gothCorner">
+      <!-- Outer gothic pointed frame corner -->
+      <path d="M 3 23 L 3 11 Q 3 4 11 3 L 24 3" fill="none" stroke="url(#gothMetal)" stroke-width="1.35" stroke-linecap="round"/>
+      <!-- Inner hairline rail -->
+      <path d="M 6.5 23 L 6.5 12.5 Q 6.5 6.5 12.5 6.5 L 24 6.5" fill="none" stroke="#9C6968" stroke-opacity="0.52" stroke-width="0.85" stroke-linecap="round"/>
+      <!-- Gothic thorn filigree curl -->
+      <path d="M 2 2 L 9.5 7.5 C 12.2 6.0 15.6 5.2 19.2 6.0 C 16.0 7.4 13.6 8.8 12.2 10.6 C 10.4 12.8 8.8 15.8 6.8 19.2 C 5.8 15.4 6.4 12.0 7.8 9.4 Z"
+            fill="#9E7671" fill-opacity="0.85"/>
+      <!-- Subtle thorn tips -->
+      <path d="M 15.5 3.2 L 19 1.2 L 18.2 4.2" fill="#8C5B5A"/>
+      <path d="M 3.2 15.5 L 1.2 19 L 4.2 18.2" fill="#8C5B5A"/>
+      <!-- Tiny blood-ruby jewel in corner -->
+      <circle cx="8.6" cy="8.6" r="1.6" fill="#A61D22" stroke="#D1A69F" stroke-width="0.55"/>
+    </g>
+  </defs>
+
+  <!-- Connecting double gothic rails -->
+  <line x1="24" y1="3" x2="216" y2="3" stroke="url(#gothMetal)" stroke-width="1.35"/>
+  <line x1="24" y1="6.5" x2="216" y2="6.5" stroke="#8C5959" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <line x1="24" y1="77" x2="216" y2="77" stroke="url(#gothMetal)" stroke-width="1.35"/>
+  <line x1="24" y1="73.5" x2="216" y2="73.5" stroke="#8C5959" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <line x1="3" y1="23" x2="3" y2="57" stroke="url(#gothMetal)" stroke-width="1.35"/>
+  <line x1="6.5" y1="23" x2="6.5" y2="57" stroke="#8C5959" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <line x1="237" y1="23" x2="237" y2="57" stroke="url(#gothMetal)" stroke-width="1.35"/>
+  <line x1="233.5" y1="23" x2="233.5" y2="57" stroke="#8C5959" stroke-opacity="0.46" stroke-width="0.8"/>
+
+  <!-- 4 symmetric gothic corners -->
+  <use href="#gothCorner"/>
+  <use href="#gothCorner" transform="translate(240 0) scale(-1 1)"/>
+  <use href="#gothCorner" transform="translate(0 80) scale(1 -1)"/>
+  <use href="#gothCorner" transform="translate(240 80) scale(-1 -1)"/>
+</svg>

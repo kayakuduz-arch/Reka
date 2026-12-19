@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64">
+  <defs>
+    <linearGradient id="ropeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6B274"/>
+      <stop offset="50%" stop-color="#A87E46"/>
+      <stop offset="100%" stop-color="#D6B274"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer braided rope outline -->
+  <rect x="3" y="3" width="234" height="58" rx="28" ry="28" fill="none" stroke="url(#ropeGold)" stroke-width="2.2" stroke-dasharray="6 2.5"/>
+  <!-- Solid brass inner frame -->
+  <rect x="5.5" y="5.5" width="229" height="53" rx="25.5" ry="25.5" fill="none" stroke="#9B723E" stroke-opacity="0.72" stroke-width="1"/>
+</svg>

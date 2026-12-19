@@ -1,0 +1,712 @@
+/* ============================================================================
+   Reka — Telefon Tarzı Karanlık Mod (Dark Mode) & Ayarlar Toggle Anahtarı
+   Kapalıyken (light): mevcut beyaz/buzul Mecnun arayüzü korunur.
+   Açıkken (html[data-app-theme="dark"]): tüm uygulama karanlık arayüze geçer;
+   özel sohbet temaları (mecnun_buz dışındaki 26 tema) kendi özgün renklerini korur.
+   ============================================================================ */
+
+/* Ayarlar panelindeki Karanlık Mod açma/kapama anahtarı (hem açık hem koyu modda) */
+.reka-settings-toggle-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.reka-settings-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.reka-settings-toggle-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+
+.reka-settings-toggle-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.reka-theme-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: #c7d4dc;
+  border: 1px solid rgba(95, 109, 120, 0.2);
+  flex-shrink: 0;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.reka-theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 30, 0.25);
+  transition: transform 180ms cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.reka-theme-switch--on {
+  background: #3897f0;
+  border-color: rgba(120, 195, 255, 0.45);
+}
+
+.reka-theme-switch--on .reka-theme-switch-thumb {
+  transform: translateX(20px);
+}
+
+/* ============================================================================
+   1) TEMEL TASARIM DEĞİŞKENLERİ (html[data-app-theme="dark"])
+   ============================================================================ */
+
+html[data-app-theme="dark"] {
+  --mecnun-ice-white: #0b0e11;
+  --mecnun-light-glacier: #161c23;
+  --mecnun-misty-blue: #1d252e;
+  --mecnun-pale-sky: #2c3845;
+  --mecnun-pearl-gray: #232b34;
+  --mecnun-dusty-silver: #384452;
+  --mecnun-cool-silver: #5e6d7b;
+  --mecnun-smoke-blue-gray: #96a4b0;
+  --mecnun-steel-blue-gray: #edf2f7;
+
+  --bg-page: #0b0e11;
+  --bg-canvas: #0b0e11;
+  --surface-card: #13181e;
+  --surface-card-strong: #1a212a;
+  --surface-input: #171e26;
+  --surface-input-focus: #1d2630;
+  --surface-secondary: #1b232c;
+  --surface-neutral: #13181e;
+
+  --text-primary: #f1f5f8;
+  --text-secondary: #98a6b3;
+  --text-on-primary: #0b0e11;
+  --text-disabled: #647380;
+
+  --border-subtle: #242d37;
+  --border-passive: #323e4b;
+  --border-focus: #4d7fa0;
+
+  --btn-primary-bg: #e7eff5;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-active: #cfdce6;
+  --btn-primary-text: #0b0e11;
+  --btn-disabled-bg: #2a333d;
+  --btn-disabled-text: #6e7c89;
+
+  --status-error: #ff7b8a;
+  --status-error-bg: rgba(180, 52, 68, 0.2);
+  --status-error-border: rgba(255, 123, 138, 0.34);
+
+  --status-success: #5dd8b4;
+  --status-success-bg: rgba(47, 110, 98, 0.24);
+  --status-success-border: rgba(93, 216, 180, 0.34);
+
+  --status-warning: #f2be6b;
+  --status-warning-bg: rgba(154, 108, 36, 0.22);
+  --status-warning-border: rgba(242, 190, 107, 0.34);
+
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.35);
+
+  color-scheme: dark;
+}
+
+/* Genel zemin & Auth ekranları */
+html[data-app-theme="dark"] body {
+  background-color: #0b0e11;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(28, 44, 58, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(22, 34, 46, 0.3) 0%, transparent 48%);
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .auth-card,
+html[data-app-theme="dark"] .home-card {
+  background: linear-gradient(180deg, #151b22 0%, #10151b 100%);
+  border-color: #242d37;
+}
+
+html[data-app-theme="dark"] .home-nav,
+html[data-app-theme="dark"] .meta-tile,
+html[data-app-theme="dark"] .password-strength,
+html[data-app-theme="dark"] .alert-banner--info {
+  background-color: #161d25;
+  border-color: #26313d;
+}
+
+html[data-app-theme="dark"] .field-input:disabled,
+html[data-app-theme="dark"] .reka-btn--secondary:disabled {
+  background-color: #141a21;
+  color: #5d6c79;
+}
+
+html[data-app-theme="dark"] .field-input--error,
+html[data-app-theme="dark"] .otp-cell--error {
+  background-color: rgba(155, 59, 72, 0.16);
+}
+
+html[data-app-theme="dark"] .otp-cell--filled {
+  background-color: #1d2833;
+}
+
+html[data-app-theme="dark"] .reka-mark {
+  background: linear-gradient(145deg, #273440 0%, #3a4c5c 100%);
+  color: #f4f8fa;
+}
+
+/* ============================================================================
+   2) ANA KABUK, ÜST BAR, ALT GEZİNME, HİKÂYE ŞERİDİ & GÖNDERİ AKIŞI
+   ============================================================================ */
+
+html[data-app-theme="dark"] .app-shell {
+  background-color: #0b0e11;
+  border-color: #202832;
+}
+
+html[data-app-theme="dark"] .top-bar {
+  background-color: rgba(11, 14, 17, 0.92);
+  border-bottom-color: #202832;
+}
+
+html[data-app-theme="dark"] .top-bar-title-btn:hover,
+html[data-app-theme="dark"] .icon-action-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-app-theme="dark"] .bottom-nav {
+  background-color: rgba(11, 14, 17, 0.96);
+  border-top-color: #202832;
+}
+
+html[data-app-theme="dark"] .bottom-nav-item--active {
+  background-color: #1b232d;
+  color: #ffffff;
+}
+
+html[data-app-theme="dark"] .bottom-nav-create-pill {
+  background-color: #e9f1f7;
+  color: #0b0e11;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+html[data-app-theme="dark"] .bottom-nav-create--active .bottom-nav-create-pill {
+  background-color: #ffffff;
+}
+
+html[data-app-theme="dark"] .story-tray {
+  background-color: rgba(18, 24, 31, 0.65);
+  border-bottom-color: #202832;
+}
+
+html[data-app-theme="dark"] .story-ring-inner,
+html[data-app-theme="dark"] .profile-highlight-ring-inner,
+html[data-app-theme="dark"] .reka-mutual-avatar-ring {
+  background-color: #0b0e11;
+}
+
+html[data-app-theme="dark"] .story-add-badge {
+  background-color: #3897f0;
+  color: #ffffff;
+  border-color: #0b0e11;
+}
+
+html[data-app-theme="dark"] .post-card {
+  background: #12171d;
+  border-color: #222b35;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+html[data-app-theme="dark"] .post-media-stage,
+html[data-app-theme="dark"] .post-media-slide {
+  background-color: #090c0f;
+}
+
+html[data-app-theme="dark"] .carousel-arrow {
+  background-color: rgba(18, 24, 31, 0.84);
+  color: #f1f5f8;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-app-theme="dark"] .reka-ptr-pill,
+html[data-app-theme="dark"] .reka-feed-new-pill {
+  background: #1b242e;
+  color: #f1f5f8;
+  border-color: #2d3a48;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ============================================================================
+   3) PROFİL, KEŞFET, HASHTAG, KAYDEDİLENLER, BİLDİRİMLER & ALT SAYFALAR
+   ============================================================================ */
+
+html[data-app-theme="dark"] .profile-stat-btn,
+html[data-app-theme="dark"] .profile-tabs,
+html[data-app-theme="dark"] .reka-hashtag-hero,
+html[data-app-theme="dark"] .reka-hashtag-tabs,
+html[data-app-theme="dark"] .reka-hashtag-text-tile,
+html[data-app-theme="dark"] .reka-explore-tag-row,
+html[data-app-theme="dark"] .reka-explore-tag-direct,
+html[data-app-theme="dark"] .reka-explore-hash-pill,
+html[data-app-theme="dark"] .reka-profile-tag-chip,
+html[data-app-theme="dark"] .reka-save-folder-general-row,
+html[data-app-theme="dark"] .reka-save-folder-create-form,
+html[data-app-theme="dark"] .reka-save-folder-item,
+html[data-app-theme="dark"] .reka-saved-folder-square,
+html[data-app-theme="dark"] .reka-repost-music-card,
+html[data-app-theme="dark"] .reka-lang-tabs,
+html[data-app-theme="dark"] .reka-lang-row,
+html[data-app-theme="dark"] .multi-choice-card,
+html[data-app-theme="dark"] .switcher-row,
+html[data-app-theme="dark"] .story-audience-choice,
+html[data-app-theme="dark"] .reka-hashtag-suggest-list,
+html[data-app-theme="dark"] .composer-preview-box,
+html[data-app-theme="dark"] .profile-highlight-new-circle {
+  background: #141a21;
+  border-color: #25303b;
+  color: #eef3f7;
+}
+
+html[data-app-theme="dark"] .profile-tab-btn--active,
+html[data-app-theme="dark"] .connections-tab--active,
+html[data-app-theme="dark"] .reka-hashtag-tab--active,
+html[data-app-theme="dark"] .reka-lang-tab--active,
+html[data-app-theme="dark"] .reka-lang-row--selected,
+html[data-app-theme="dark"] .reka-save-folder-item--active,
+html[data-app-theme="dark"] .story-audience-choice--active,
+html[data-app-theme="dark"] .reka-explore-hash-pill--followed,
+html[data-app-theme="dark"] .reka-explore-hash-pill--recent,
+html[data-app-theme="dark"] .reka-subpill--active {
+  background: #202b37;
+  border-color: #3a4c5e;
+  color: #ffffff;
+}
+
+html[data-app-theme="dark"] .chip-btn,
+html[data-app-theme="dark"] .slot-mini-btn,
+html[data-app-theme="dark"] .reka-subpill,
+html[data-app-theme="dark"] .mention-suggest-chip,
+html[data-app-theme="dark"] .reka-repost-emoji-chip,
+html[data-app-theme="dark"] .reka-profile-note-quick-emoji-btn,
+html[data-app-theme="dark"] .reka-repost-add-music-btn,
+html[data-app-theme="dark"] .reka-repost-music-change-btn,
+html[data-app-theme="dark"] .reka-folder-back-btn,
+html[data-app-theme="dark"] .reka-hashtag-follow-btn--following,
+html[data-app-theme="dark"] .reka-explore-tag-follow--active,
+html[data-app-theme="dark"] .reka-lang-badge,
+html[data-app-theme="dark"] .reka-hashtag-hero-icon,
+html[data-app-theme="dark"] .reka-explore-tag-badge,
+html[data-app-theme="dark"] .reka-save-folder-icon,
+html[data-app-theme="dark"] .reka-save-folder-empty-icon,
+html[data-app-theme="dark"] .reka-save-folder-thumb,
+html[data-app-theme="dark"] .reka-saved-folder-collage,
+html[data-app-theme="dark"] .reka-saved-folder-collage-empty,
+html[data-app-theme="dark"] .reka-repost-music-cover-placeholder,
+html[data-app-theme="dark"] .reka-profile-note-music-icon {
+  background: #1a222c;
+  border-color: #2b3745;
+  color: #e6eef5;
+}
+
+html[data-app-theme="dark"] .reka-skeleton-tile {
+  background: linear-gradient(90deg, #141a21 25%, #1d2530 50%, #141a21 75%);
+  background-size: 200% 100%;
+}
+
+/* BottomSheet & Menü Öğeleri (Ayarlar, Yorumlar, Hesap Değiştirici vb.) */
+html[data-app-theme="dark"] .bottom-sheet-panel,
+html[data-app-theme="dark"] .comments-sheet,
+html[data-app-theme="dark"] .modal-card,
+html[data-app-theme="dark"] .sheet-panel {
+  background: #12171e;
+  border-color: #242e39;
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .bottom-sheet-backdrop {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+html[data-app-theme="dark"] .sheet-menu-item {
+  background: #171e26;
+  border-color: #25303c;
+  color: #eef3f7;
+}
+
+html[data-app-theme="dark"] .sheet-menu-item:hover,
+html[data-app-theme="dark"] .sheet-menu-item:active,
+html[data-app-theme="dark"] .publish-setting-row:hover {
+  background: #1f2833;
+}
+
+html[data-app-theme="dark"] .sheet-menu-item--danger {
+  color: #ff7b8a;
+}
+
+/* Formlar, textarea, arama kutuları */
+html[data-app-theme="dark"] .search-bar-wrap,
+html[data-app-theme="dark"] .search-input,
+html[data-app-theme="dark"] .comment-input-bar,
+html[data-app-theme="dark"] .comment-input,
+html[data-app-theme="dark"] .reka-textarea,
+html[data-app-theme="dark"] .edit-profile-card {
+  background-color: #141b23;
+  border-color: #25303c;
+  color: #f1f5f8;
+}
+
+/* ============================================================================
+   4) MESAJLAR GELEN KUTUSU, MODALLAR & VARSAYILAN (mecnun_buz) SOHBET
+   (Özel sohbet temaları mecnun_buz dışındadır ve kendi görünümlerini korur!)
+   ============================================================================ */
+
+html[data-app-theme="dark"] .reka-msg-shell {
+  background: #0b0e11;
+  color: #edf2f7;
+}
+
+html[data-app-theme="dark"] .reka-inbox-header,
+html[data-app-theme="dark"] .reka-details-overlay:not(.reka-details-overlay--themed) .reka-details-header,
+html[data-app-theme="dark"] .reka-details-overlay--themed[data-chat-theme="mecnun_buz"] .reka-details-header {
+  background: rgba(11, 14, 17, 0.95);
+  border-bottom-color: #202832;
+}
+
+html[data-app-theme="dark"] .reka-account-trigger,
+html[data-app-theme="dark"] .reka-note-name,
+html[data-app-theme="dark"] .reka-inbox-name,
+html[data-app-theme="dark"] .reka-details-overlay--themed[data-chat-theme="mecnun_buz"] .reka-details-header h2,
+html[data-app-theme="dark"] .reka-details-overlay--themed[data-chat-theme="mecnun_buz"] .reka-details-hero h3,
+html[data-app-theme="dark"] .reka-details-overlay--themed[data-chat-theme="mecnun_buz"] .reka-details-row-text strong {
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-msg-shell .reka-msg-icon-btn,
+html[data-app-theme="dark"] .reka-details-overlay--themed[data-chat-theme="mecnun_buz"] .reka-msg-icon-btn {
+  color: #c8d4df;
+}
+
+html[data-app-theme="dark"] .reka-msg-shell .reka-msg-icon-btn:hover,
+html[data-app-theme="dark"] .reka-msg-shell .reka-msg-icon-btn:active {
+  background: #1a222b;
+  color: #ffffff;
+}
+
+html[data-app-theme="dark"] .reka-msg-shell .reka-tray-search-box,
+html[data-app-theme="dark"] .reka-modal-sheet:not(.reka-modal-sheet--themed) .reka-tray-search-box,
+html[data-app-theme="dark"] .reka-sheet-drawer .reka-tray-search-box {
+  background: #161d25;
+  border-color: #25303c;
+  color: #8f9eab;
+}
+
+html[data-app-theme="dark"] .reka-msg-shell .reka-tray-search-box input,
+html[data-app-theme="dark"] .reka-modal-sheet:not(.reka-modal-sheet--themed) .reka-tray-search-box input,
+html[data-app-theme="dark"] .reka-sheet-drawer .reka-tray-search-box input {
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-ai-chip-btn,
+html[data-app-theme="dark"] .reka-filter-chip,
+html[data-app-theme="dark"] .reka-req-info-box,
+html[data-app-theme="dark"] .reka-spam-folder-row,
+html[data-app-theme="dark"] .reka-batch-req-bar,
+html[data-app-theme="dark"] .reka-inbox-empty-circle {
+  background: #161d25;
+  border-color: #26313d;
+  color: #dce6ef;
+}
+
+html[data-app-theme="dark"] .reka-filter-chip--active {
+  background: #253342;
+  border-color: #466078;
+  color: #ffffff;
+}
+
+html[data-app-theme="dark"] .reka-inbox-row:active,
+html[data-app-theme="dark"] .reka-inbox-row:hover {
+  background: #141b22;
+}
+
+html[data-app-theme="dark"] .reka-inbox-preview,
+html[data-app-theme="dark"] .reka-inbox-time {
+  color: #8f9eab;
+}
+
+html[data-app-theme="dark"] .reka-online-dot {
+  border-color: #0b0e11;
+}
+
+html[data-app-theme="dark"] .reka-avatar-ring-wrap--seen {
+  background: #2b3540;
+}
+
+/* Genel Mesajlaşma Modalları & Alt Çekmeceleri (Tema giydirmesiz olanlar) */
+html[data-app-theme="dark"] .reka-modal-sheet:not(.reka-modal-sheet--themed),
+html[data-app-theme="dark"] .reka-context-menu:not(.reka-context-menu--themed),
+html[data-app-theme="dark"] .reka-sheet-drawer,
+html[data-app-theme="dark"] .reka-music-picker-sheet:not(.reka-music-picker-sheet--themed),
+html[data-app-theme="dark"] .reka-media-footer,
+html[data-app-theme="dark"] .reka-media-editor-bar,
+html[data-app-theme="dark"] .reka-media-editor-preview,
+html[data-app-theme="dark"] .reka-album-dropdown {
+  background: #131920;
+  border-color: #25303c;
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-context-menu:not(.reka-context-menu--themed) .reka-context-item,
+html[data-app-theme="dark"] .reka-music-row,
+html[data-app-theme="dark"] .reka-modal-sheet:not(.reka-modal-sheet--themed) .reka-pill-btn,
+html[data-app-theme="dark"] .reka-context-menu:not(.reka-context-menu--themed) .reka-quick-react-btn,
+html[data-app-theme="dark"] .reka-tray-tabs,
+html[data-app-theme="dark"] .reka-tray-circle-icon,
+html[data-app-theme="dark"] .reka-cutout-card,
+html[data-app-theme="dark"] .reka-gif-tile,
+html[data-app-theme="dark"] .reka-media-tile,
+html[data-app-theme="dark"] .reka-media-edit-chip,
+html[data-app-theme="dark"] .reka-chat-textarea {
+  background: #182029;
+  border-color: #273340;
+  color: #edf2f7;
+}
+
+html[data-app-theme="dark"] .reka-context-menu:not(.reka-context-menu--themed) .reka-context-item:hover,
+html[data-app-theme="dark"] .reka-tray-tab--active,
+html[data-app-theme="dark"] .reka-context-menu:not(.reka-context-menu--themed) .reka-quick-react-btn--active {
+  background: #232e3b;
+}
+
+html[data-app-theme="dark"] .reka-modal-sheet:not(.reka-modal-sheet--themed) .reka-pill-btn--primary,
+html[data-app-theme="dark"] .reka-context-menu:not(.reka-context-menu--themed) .reka-pill-btn--primary {
+  background: #e9f1f7;
+  color: #0b0e11;
+  border-color: transparent;
+}
+
+html[data-app-theme="dark"] .reka-pill-btn--danger {
+  background: rgba(180, 52, 68, 0.24);
+  border-color: rgba(255, 123, 138, 0.36);
+  color: #ff8c99;
+}
+
+/* Varsayılan (mecnun_buz) sohbet ve onun Sohbet Ayrıntıları ekranı karanlık moda uyum sağlar */
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz {
+  background: #0b0e11 !important;
+  color: #eef3f7;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-chat-header,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-composer-footer {
+  background: rgba(13, 17, 22, 0.96);
+  border-color: #202832;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-chat-header-name {
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-chat-header-sub {
+  color: #8f9eab;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-msg-icon-btn {
+  color: #c8d4df;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-pinned-bar,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-disappearing-strip,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-request-banner,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-composer-context-bar,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-plus-tray,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-mention-popover {
+  background: #141b22;
+  border-color: #232d38;
+  color: #e6eef5;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-date-pill,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-system-msg-pill,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-typing-indicator,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-reaction-pill,
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-jump-bottom-btn {
+  background: #19212b;
+  border-color: #293543;
+  color: #c4d1dc;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-bubble--in:not(.reka-bubble--frameless):not(.reka-bubble--unsent) {
+  background: #182028;
+  color: #eef3f7;
+  border-color: #26313d;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-bubble--own:not(.reka-bubble--frameless):not(.reka-bubble--unsent) {
+  background: #1d3a4d;
+  color: #f4f9fc;
+  border-color: #2b5068;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-bubble--unsent {
+  background: #161d25 !important;
+  color: #82919f !important;
+  border-color: #2b3642;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-composer-pill {
+  background: #161d25;
+  border-color: #27323f;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-composer-textarea {
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-composer-textarea::placeholder {
+  color: #7d8d9b;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-composer-cam-btn {
+  background: #222d38;
+  color: #dbe7f0;
+}
+
+html[data-app-theme="dark"] .reka-chat-page--mecnun_buz .reka-plus-item {
+  background: #1a232d;
+  border-color: #2a3644;
+  color: #edf2f7;
+}
+
+/* Varsayılan mecnun_buz sohbetinin Ayrıntılar/Özelleştir sayfası da karanlık moda uyar */
+html[data-app-theme="dark"] .reka-details-overlay--themed[data-chat-theme="mecnun_buz"] {
+  --reka-ts-bg: #0b0e11;
+  --reka-ts-header-bg: rgba(13, 17, 22, 0.96);
+  --reka-ts-header-text: #f1f5f8;
+  --reka-ts-header-icon: #cfdbe5;
+  --reka-ts-card: #141a22;
+  --reka-ts-card-hover: #1c2530;
+  --reka-ts-input: #182029;
+  --reka-ts-text: #f1f5f8;
+  --reka-ts-muted: #93a1ae;
+  --reka-ts-border: #25303c;
+  --reka-ts-accent: #4fa3e3;
+  --reka-ts-accent-soft: rgba(79, 163, 227, 0.2);
+  --reka-ts-accent-text: #ffffff;
+  --reka-ts-icon: #c4d2de;
+}
+
+/* ============================================================================
+   5) ALT SAYFA BAŞLIKLARI, BİLDİRİMLER (ACTIVITY) & AYAR MODALLARI
+   ============================================================================ */
+
+html[data-app-theme="dark"] .sheet-backdrop,
+html[data-app-theme="dark"] .reka-modal-backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+html[data-app-theme="dark"] .sheet-handle,
+html[data-app-theme="dark"] .reka-sheet-handle {
+  background: #394654;
+}
+
+html[data-app-theme="dark"] .sheet-header {
+  border-bottom-color: #232d38;
+}
+
+html[data-app-theme="dark"] .sheet-title {
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-notif-header,
+html[data-app-theme="dark"] .reka-notif-mark-all-bar,
+html[data-app-theme="dark"] .reka-notif-filter-bar {
+  background: rgba(11, 14, 17, 0.95);
+  border-color: #202832;
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-notif-header .reka-msg-icon-btn {
+  color: #cfdbe5;
+}
+
+html[data-app-theme="dark"] .reka-notif-page-body {
+  background: #0b0e11;
+  color: #f1f5f8;
+}
+
+html[data-app-theme="dark"] .reka-notif-row,
+html[data-app-theme="dark"] .reka-notif-card,
+html[data-app-theme="dark"] .reka-notif-swipe-wrap {
+  background: #12171e;
+  border-color: #222c37;
+  color: #edf2f7;
+}
+
+html[data-app-theme="dark"] .reka-notif-text,
+html[data-app-theme="dark"] .reka-notif-section-title {
+  color: #eef3f7;
+}
+
+html[data-app-theme="dark"] .reka-notif-time,
+html[data-app-theme="dark"] .reka-notif-preview-quote {
+  color: #93a1ae;
+}
+
+html[data-app-theme="dark"] .reka-notif-status-pill,
+html[data-app-theme="dark"] .reka-notif-cta-btn--soft,
+html[data-app-theme="dark"] .reka-toggle-card,
+html[data-app-theme="dark"] .reka-radio-card,
+html[data-app-theme="dark"] .reka-inline-banner {
+  background: #171f28;
+  border-color: #273340;
+  color: #e6eef5;
+}
+
+html[data-app-theme="dark"] .reka-radio-card--active {
+  background: #202c39;
+  border-color: #466680;
+  color: #ffffff;
+}
+
+html[data-app-theme="dark"] .reka-notif-cta-btn--primary {
+  background: #e9f1f7;
+  color: #0b0e11;
+}
+
+html[data-app-theme="dark"] .profile-compact-action-btn {
+  background: #1a222c;
+  border-color: #2b3745;
+  color: #eef3f7;
+}
+
+html[data-app-theme="dark"] .profile-compact-action-btn:active {
+  background: #24303e;
+}
+
+html[data-app-theme="dark"] .profile-slim-action-btn {
+  background: #1a222c;
+  border-color: #2b3745;
+  color: #eef3f7;
+}
+
+html[data-app-theme="dark"] .profile-slim-action-btn--primary {
+  background: #e7eff5;
+  color: #0b0e11;
+  border-color: transparent;
+}

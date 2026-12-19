@@ -1,0 +1,493 @@
+/* ============================================================================
+   REKA 3D SATRANÇ — REKA PALETİ (#D9F1F7, #C7E3EA, #B8D6E0, #F4F8FA, #5F6D78)
+   ============================================================================ */
+
+.reka-chess-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: #192128;
+  color: #f4f8fa;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.reka-chess-load-crown {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #d9f1f7, #b8d6e0);
+  color: #26343e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reka-chess-topbar,
+.reka-chess-bottombar {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(244, 248, 250, 0.96);
+  color: #26343e;
+  border-color: #c7e3ea;
+}
+
+.reka-chess-topbar {
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px;
+  border-bottom: 1px solid #c7e3ea;
+}
+
+.reka-chess-bottombar {
+  padding: 8px 10px calc(env(safe-area-inset-bottom, 0px) + 8px);
+  border-top: 1px solid #c7e3ea;
+}
+
+.reka-chess-player-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #d9dde2;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.reka-chess-player-card.is-active-turn {
+  background: #d9f1f7;
+  border-color: #5f6d78;
+  box-shadow: 0 0 0 2px rgba(184, 214, 224, 0.7);
+}
+
+.reka-chess-player-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.reka-chess-player-meta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #26343e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reka-chess-player-meta span {
+  font-size: 0.66rem;
+  color: #5f6d78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reka-chess-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.reka-chess-color-dot.is-w {
+  background: #f4f8fa;
+  border: 1.5px solid #5f6d78;
+}
+
+.reka-chess-color-dot.is-b {
+  background: #1f2830;
+  border: 1.5px solid #7d8d99;
+}
+
+.reka-chess-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #5f6d78;
+  color: #f4f8fa;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.reka-chess-clock.is-low {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.reka-chess-top-tools,
+.reka-chess-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.reka-chess-spec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #c7e3ea;
+  color: #26343e;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* 3D Sahne */
+.reka-chess-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reka-chess-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.reka-chess-canvas-mount canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.reka-chess-right-tools {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reka-chess-check-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.36);
+}
+
+.reka-chess-draw-banner {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(244, 248, 250, 0.96);
+  color: #26343e;
+  border: 1.5px solid #5f6d78;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Emoji Patlaması */
+.reka-chess-emoji-burst {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: rgba(244, 248, 250, 0.94);
+  color: #26343e;
+  border: 1px solid #c7e3ea;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  animation: rekaChessEmojiPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reka-chess-emoji-burst span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.reka-chess-emoji-burst small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #5f6d78;
+}
+
+@keyframes rekaChessEmojiPop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.75) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+  }
+}
+
+/* Hamle Geçmişi & Sohbet Çekmeceleri */
+.reka-chess-drawer {
+  position: absolute;
+  right: 54px;
+  bottom: 10px;
+  width: min(290px, calc(100% - 70px));
+  max-height: 62%;
+  z-index: 16;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(244, 248, 250, 0.97);
+  color: #26343e;
+  border: 1px solid #c7e3ea;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.reka-chess-moves-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow-y: auto;
+  max-height: 170px;
+}
+
+.reka-chess-move-chip {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #d9dde2;
+  background: #ffffff;
+  color: #26343e;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reka-chess-move-chip.is-active {
+  background: #5f6d78;
+  border-color: #5f6d78;
+  color: #f4f8fa;
+}
+
+.reka-chess-replay-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.reka-chess-replay-bar button {
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid #c7e3ea;
+  background: #d9f1f7;
+  color: #26343e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reka-chess-emoji-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.reka-chess-emoji-row button {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #d9dde2;
+  background: #ffffff;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.reka-chess-chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 0.76rem;
+  color: #5f6d78;
+}
+
+.reka-chess-chat-msg strong {
+  color: #26343e;
+}
+
+.reka-chess-chat-form {
+  display: flex;
+  gap: 6px;
+}
+
+.reka-chess-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid #c7e3ea;
+  background: #ffffff;
+  color: #26343e;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.reka-chess-chat-form button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 0;
+  background: #5f6d78;
+  color: #f4f8fa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Terfi Grid */
+.reka-chess-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.reka-chess-promo-btn {
+  padding: 12px 6px;
+  border-radius: 14px;
+  border: 1.5px solid #c7e3ea;
+  background: #ffffff;
+  color: #26343e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.reka-chess-promo-btn:active {
+  background: #d9f1f7;
+}
+
+.reka-chess-promo-glyph {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.reka-chess-promo-btn strong {
+  font-size: 0.74rem;
+}
+
+/* Global Satranç Davet Bildirimi */
+.reka-chess-invite-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 410px;
+  z-index: 2155;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #f4f8fa;
+  color: #26343e;
+  border: 1.5px solid #b8d6e0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reka-chess-invite-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #5f6d78 0%, #34414c 100%);
+  color: #d9f1f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Oyun Merkezi Satranç Kartı & Süre Seçici Hapları */
+.reka-chess-hero-card {
+  background: linear-gradient(145deg, #f4f8fa 0%, #d9f1f7 55%, #c7e3ea 100%);
+  border-color: #b8d6e0;
+}
+
+.reka-chess-hero-emblem {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #5f6d78 0%, #2e3b45 100%);
+  border: 2px solid #b8d6e0;
+  color: #f4f8fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(46, 59, 69, 0.28);
+}
+
+.reka-chess-tc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reka-chess-tc-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #b8d6e0;
+  background: #ffffff;
+  color: #3a4a55;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reka-chess-tc-pill.is-active {
+  background: #5f6d78;
+  border-color: #5f6d78;
+  color: #f4f8fa;
+}
+
+.reka-dm-chess-card {
+  background: linear-gradient(145deg, #33434f 0%, #1e2932 100%);
+  border-color: rgba(217, 241, 247, 0.34);
+}

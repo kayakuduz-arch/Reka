@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 34" width="110" height="34">
+  <defs>
+    <linearGradient id="spireSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DCE8E3"/>
+      <stop offset="52%" stop-color="#869B94"/>
+      <stop offset="100%" stop-color="#45554F"/>
+    </linearGradient>
+    <radialGradient id="spireGem" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#96FFD9"/>
+      <stop offset="50%" stop-color="#22D993"/>
+      <stop offset="100%" stop-color="#0B5F3E"/>
+    </radialGradient>
+  </defs>
+  <!-- Flanking gothic silver scrollwork wings -->
+  <path d="M 8 28 Q 22 28 32 22 Q 40 16 48 24 M 102 28 Q 88 28 78 22 Q 70 16 62 24"
+        fill="none" stroke="url(#spireSilver)" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M 18 28 C 24 22, 32 22, 37 27 M 92 28 C 86 22, 78 22, 73 27"
+        fill="none" stroke="#8DA39B" stroke-width="1.05" stroke-linecap="round"/>
+  <!-- Pointed gothic central spire arch -->
+  <path d="M 55 3 L 64 18 L 70 28 L 40 28 L 46 18 Z"
+        fill="#0D1914" stroke="url(#spireSilver)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 55 8 L 60.5 19 L 55 25 L 49.5 19 Z"
+        fill="none" stroke="#B7C9C2" stroke-width="1.0"/>
+  <!-- Glowing emerald center jewel -->
+  <path d="M 55 12.5 L 58 17.5 L 55 22.5 L 52 17.5 Z" fill="url(#spireGem)"/>
+</svg>

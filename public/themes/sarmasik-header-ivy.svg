@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 68" fill="none">
+  <path d="M18 0 C32 18, 56 30, 84 44 C106 54, 126 58, 154 42" stroke="#485B32" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M62 0 C74 16, 86 24, 112 22 C132 20, 148 12, 166 2" stroke="#536839" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <!-- Ivy leaf cluster 1 -->
+  <path d="M26 8 C19 10, 14 16, 17 24 C23 22, 29 25, 32 30 C35 23, 39 20, 44 18 C39 14, 34 8, 26 8 Z" fill="#6D844C" stroke="#2D391D" stroke-width="0.9"/>
+  <path d="M26 8 L31 27" stroke="#93AC6C" stroke-width="0.7" opacity="0.7"/>
+  <!-- Ivy leaf cluster 2 -->
+  <path d="M58 14 C50 17, 45 26, 48 35 C56 33, 62 38, 66 44 C70 35, 76 32, 84 30 C77 24, 70 15, 58 14 Z" fill="#5D7340" stroke="#263118" stroke-width="1"/>
+  <path d="M58 15 L65 40" stroke="#8CA667" stroke-width="0.8" opacity="0.65"/>
+  <!-- Ivy leaf cluster 3 (bright sunlit) -->
+  <path d="M96 4 C86 8, 80 18, 84 28 C93 26, 100 31, 104 38 C108 28, 116 24, 124 22 C116 15, 108 5, 96 4 Z" fill="#7D9657" stroke="#2B361C" stroke-width="0.95"/>
+  <path d="M96 5 L103 34" stroke="#B3CA8B" stroke-width="0.8" opacity="0.75"/>
+  <!-- Ivy leaf cluster 4 -->
+  <path d="M132 18 C124 22, 120 31, 124 41 C132 38, 139 42, 143 49 C147 40, 154 36, 162 34 C154 27, 144 18, 132 18 Z" fill="#4E6335" stroke="#202A14" stroke-width="0.9"/>
+  <path d="M132 19 L142 45" stroke="#7E975B" stroke-width="0.75" opacity="0.65"/>
+  <!-- Hanging small leaf -->
+  <path d="M84 42 C78 46, 76 53, 81 60 C87 57, 92 59, 96 64 C98 56, 102 52, 108 49 C101 45, 93 41, 84 42 Z" fill="#637A44" stroke="#253017" stroke-width="0.85"/>
+  <path d="M85 43 L94 60" stroke="#99B372" stroke-width="0.7" opacity="0.7"/>
+</svg>

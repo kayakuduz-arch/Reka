@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" fill="none">
+  <defs>
+    <linearGradient id="santaRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d42626"/>
+      <stop offset="65%" stop-color="#9e1515"/>
+      <stop offset="100%" stop-color="#6b0c0c"/>
+    </linearGradient>
+    <linearGradient id="santaFluff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4ddd8"/>
+    </linearGradient>
+  </defs>
+  <!-- Red hat cone draping to the left -->
+  <path
+    d="M6 16 C8 6, 17 2, 26 5 C30 7, 32 11, 33 15 C24 14, 15 15, 6 16 Z"
+    fill="url(#santaRed)"
+  />
+  <!-- White fluffy trim brim -->
+  <path
+    d="M4 17 C11 13.5, 24 13.5, 34 17.5 C34.5 20, 31.5 21.5, 29 20.8 C22 18.8, 13 19, 6 20.5 C3.5 20.8, 2.5 18.5, 4 17 Z"
+    fill="url(#santaFluff)"
+  />
+  <!-- White pom-pom on left side -->
+  <circle cx="5.2" cy="14.5" r="3.4" fill="url(#santaFluff)"/>
+</svg>
